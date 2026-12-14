@@ -168,6 +168,8 @@ nav.menu a:hover::after{right:0}
 .preco{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .preco strong{font-family:var(--serif);font-size:24px;color:var(--vinho-esc)}
 .preco small{font-size:12px;color:var(--tinta3)}
+.preco s{display:block;font-size:13px;color:var(--tinta3);font-family:var(--sans);font-weight:500}
+.selo.reduzido{background:#1F7A4D}
 .vazio{grid-column:1/-1;text-align:center;padding:60px 20px;background:#fff;border-radius:18px;border:1.5px dashed var(--linha)}
 .vazio h3{font-size:24px;color:var(--vinho-esc);margin-bottom:8px}
 .vazio p{color:var(--tinta2);margin-bottom:20px}
@@ -218,7 +220,7 @@ nav.menu a:hover::after{right:0}
 .form-card textarea{width:100%;min-height:96px;border:1.5px solid var(--linha);border-radius:12px;padding:12px 14px;background:var(--creme);resize:vertical;font-size:15px}
 .form-card textarea:focus{border-color:var(--vinho);outline:none}
 .form-card .btn{width:100%;margin-top:18px}
-.aviso{font-size:12px;color:var(--tinta3);margin-top:12px;text-align:center}
+.form-card .aviso{font-size:12px;color:var(--tinta3);margin-top:12px;text-align:center}
 
 /* ── CONTATO ── */
 .contato-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -747,7 +749,7 @@ footer a:hover{color:#fff}
   }
 
   function card(i){
-    const selo = i.nivel === 'super' ? '<span class="selo">Super destaque</span>' : `<span class="selo claro">${i.finalidade === 'Venda' ? 'À venda' : 'Para alugar'}</span>`;
+    const selo = i.valoranterior ? '<span class="selo reduzido">Preço reduzido</span>' : i.nivel === 'super' ? '<span class="selo">Super destaque</span>' : `<span class="selo claro">${i.finalidade === 'Venda' ? 'À venda' : 'Para alugar'}</span>`;
     const specs = [
       i.quartos ? `<span><svg><use href="#i-cama"/></svg>${i.quartos} ${i.quartos > 1 ? 'quartos' : 'quarto'}</span>` : '',
       i.banhos ? `<span><svg><use href="#i-banho"/></svg>${i.banhos}</span>` : '',
@@ -766,7 +768,7 @@ footer a:hover{color:#fff}
         <span class="card-local">${esc(i.bairro)} · ${esc(i.cidade)}</span>
         <h3>${esc(i.nome)}</h3>
         ${i.tags.length ? `<div class="tags">${i.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
-        <div class="preco"><strong>${esc(fmtPreco(i))}</strong>${i.condominio ? `<small>Cond. ${esc(i.condominio.replace(/,00$/, ''))}</small>` : ''}</div>
+        <div class="preco"><strong>${i.valoranterior ? `<s>${esc(i.valoranterior.replace(/,00$/, ''))}</s>` : ''}${esc(fmtPreco(i))}</strong>${i.condominio ? `<small>Cond. ${esc(i.condominio.replace(/,00$/, ''))}</small>` : ''}</div>
         <div class="specs">${specs}</div>
       </div>
     </article>`;
@@ -842,13 +844,13 @@ footer a:hover{color:#fff}
     $('#mLocal').textContent = `${atual.bairro} · ${atual.cidade}/PB · Cód. ${atual.codigo}`;
     $('#mTitulo').textContent = atual.nome;
     $('#mTags').innerHTML = [atual.tipo, atual.finalidade === 'Venda' ? 'Venda' : 'Aluguel', ...atual.tags].map(t => `<span class="tag">${esc(t)}</span>`).join('');
-    $('#mPreco').textContent = fmtPreco(atual);
+    $('#mPreco').innerHTML = (atual.valoranterior ? `<s>${esc(atual.valoranterior.replace(/,00$/, ''))}</s>` : '') + esc(fmtPreco(atual));
     $('#mCond').textContent = atual.condominio ? 'Condomínio ' + atual.condominio.replace(/,00$/, '') : '';
     const s = [['Área', fmtArea(atual.areaNum)], ['Quartos', atual.quartos || '—'], ['Suítes', atual.suites || '—'], ['Banheiros', atual.banhos || '—'], ['Vagas', atual.vagas || '—'], ['Tipo', atual.tipo]];
     $('#mSpecs').innerHTML = s.map(([k, v]) => `<div><small>${k}</small><strong>${esc(v)}</strong></div>`).join('');
     $('#mWpp').href = linkWpp(`Olá, Jéssicca! Tenho interesse no imóvel Cód. ${atual.codigo} — ${atual.nome} (${atual.bairro}). Pode me passar mais informações?`);
     $('#mVisita').href = linkWpp(`Olá, Jéssicca! Gostaria de agendar uma visita ao imóvel Cód. ${atual.codigo} — ${atual.nome} (${atual.bairro}).`);
-    $('#mDesc').innerHTML = atual.descricao ? '<strong>Descrição do imóvel</strong>\n' + esc(atual.descricao).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>') : '';
+    $('#mDesc').innerHTML = atual.descricao ? '<strong>Descrição do imóvel</strong>\n' + esc(atual.descricao).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/^#+\s*(.+)$/gm, '<strong>$1</strong>') : '';
     $('#mDesc').scrollTop = 0; document.querySelector('.modal-box').scrollTop = 0; document.querySelector('.det').scrollTop = 0;
     $('#mObs').textContent = 'Valores e disponibilidade sujeitos a confirmação. Endereço completo informado no atendimento.';
     $('#mMinis').innerHTML = atual.fotos.map((f, k) => `<button aria-label="Ver foto ${k + 1}"><img src="${esc(f)}" alt="" loading="lazy"></button>`).join('');
