@@ -55,8 +55,11 @@ h2{font-size:clamp(30px,4vw,44px);color:var(--vinho-esc)}
 .topbar a:hover{color:#fff}
 .topbar svg{width:15px;height:15px;vertical-align:-3px;margin-right:6px}
 header.nav{position:sticky;top:0;z-index:40;background:rgba(248,243,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
-header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px}
-.logo img{height:56px;width:auto}
+header.nav{transition:box-shadow .3s,background .3s}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px;transition:height .3s}
+.logo img{height:56px;width:auto;transition:height .3s}
+header.nav.rolou{box-shadow:0 10px 30px -18px rgba(34,26,24,.45);background:rgba(248,243,238,.97)}
+@media (min-width:901px){header.nav.rolou .wrap{height:68px}header.nav.rolou .logo img{height:46px}}
 nav.menu{display:flex;gap:30px;font-weight:600;font-size:15px}
 nav.menu a{position:relative;padding:6px 0;color:var(--tinta2)}
 nav.menu a:hover{color:var(--vinho)}
@@ -78,7 +81,8 @@ nav.menu a:hover::after{right:0}
 .hero .btn-linha{border-color:#fff;color:#fff}
 .hero .btn-linha:hover{background:#fff;color:var(--vinho-esc)}
 .hero-selo{position:absolute;right:24px;top:50%;transform:translateY(-58%);width:270px;height:270px;border-radius:50%;background:rgba(89,2,2,.82);box-shadow:0 20px 50px -18px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;pointer-events:none}
-.hero-selo img{width:84%;filter:brightness(0) invert(1)}
+.hero-selo img{position:absolute;inset:8%;width:84%;height:84%;filter:brightness(0) invert(1)}
+.hero-selo .anel{animation:gira 45s linear infinite}
 
 /* ── BUSCA ── */
 .busca{position:relative;z-index:5;margin-top:-64px}
@@ -210,10 +214,15 @@ footer a:hover{color:#fff}
 /* ── MODAL ── */
 .modal{position:fixed;inset:0;z-index:100;background:rgba(20,10,9,.72);display:none;align-items:center;justify-content:center;padding:24px}
 .modal.aberto{display:flex}
-.modal-box{background:#fff;border-radius:22px;max-width:1040px;width:100%;max-height:calc(100vh - 48px);overflow:auto;display:grid;grid-template-columns:1.35fr 1fr;position:relative}
+.modal-box{background:#fff;border-radius:22px;max-width:1040px;width:100%;max-height:calc(100vh - 48px);overflow:auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);position:relative}
 .fechar{position:absolute;top:14px;right:14px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer;font-size:22px;line-height:1;color:var(--vinho-esc)}
-.galeria{position:relative;background:#140a09;min-height:420px}
-.galeria img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.galeria{position:relative;background:#140a09;flex:1;min-height:0}
+.galeria img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:opacity .35s}
+.galeria img.carregando{opacity:0}
+.galeria-col{display:flex;flex-direction:column;height:100%;min-height:0;background:#140a09}
+@media (min-width:901px){.modal-box{height:min(860px,calc(100vh - 48px));overflow:hidden;grid-template-rows:100%}.det{overflow-y:auto;grid-row:1}}
+.desc{font-size:14.5px;color:var(--tinta2);white-space:pre-line;border-top:1px solid var(--linha);padding-top:16px;line-height:1.65}
+.desc strong{color:var(--vinho-esc);font-family:var(--serif);font-size:17px;font-weight:600}
 .gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;font-size:22px;color:var(--vinho-esc);display:flex;align-items:center;justify-content:center}
 .gal-nav.ant{left:14px}.gal-nav.prox{right:14px}
 .gal-cont{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:4px 12px;border-radius:999px}
@@ -230,7 +239,8 @@ footer a:hover{color:#fff}
 .det-specs strong{font-size:17px}
 .det .btn{width:100%}
 .det .obs{font-size:13px;color:var(--tinta3)}
-.galeria-col{display:flex;flex-direction:column}
+.det-acoes{display:grid;gap:10px}
+
 
 /* ── RESPONSIVO ── */
 @media (max-width:1080px){
@@ -251,9 +261,10 @@ footer a:hover{color:#fff}
   .sobre-grid,.anuncie-grid{grid-template-columns:1fr;gap:44px}
   .sobre-visual{aspect-ratio:4/5;width:100%;max-width:520px;margin:0 auto}
   .numeros{grid-template-columns:repeat(2,1fr)}
-  .modal-box{grid-template-columns:1fr}
+  .modal-box{display:block}
   .det{grid-row:auto;grid-column:1}
-  .galeria{min-height:300px}
+  .galeria{flex:none;height:300px}
+  .galeria-col{height:auto}
 }
 @media (max-width:620px){
   .sec{padding:68px 0}
@@ -278,7 +289,32 @@ footer a:hover{color:#fff}
   .modal{padding:0}
   .modal-box{border-radius:0;max-height:100vh;height:100%}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ── ANIMAÇÕES ── */
+@keyframes sobe{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+@keyframes zoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes flutua{0%,100%{transform:translateY(-58%)}50%{transform:translateY(-63%)}}
+@keyframes entraSelo{from{opacity:0;transform:translateY(-58%) scale(.8) rotate(-25deg)}to{opacity:1;transform:translateY(-58%) scale(1) rotate(0)}}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55),0 12px 28px -8px rgba(0,0,0,.4)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0),0 12px 28px -8px rgba(0,0,0,.4)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0),0 12px 28px -8px rgba(0,0,0,.4)}}
+.hero-bg{animation:zoom 16s cubic-bezier(.2,.6,.3,1) both}
+.hero .wrap>:not(.hero-selo){animation:sobe 1s cubic-bezier(.2,.7,.2,1) both}
+.hero .wrap>:nth-child(2){animation-delay:.12s}
+.hero .wrap>:nth-child(3){animation-delay:.26s}
+.hero .wrap>:nth-child(4){animation-delay:.4s}
+.hero-selo{animation:entraSelo 1.2s .5s cubic-bezier(.2,.7,.2,1) both,flutua 7s 1.7s ease-in-out infinite}
+.busca form{animation:sobe 1s .55s cubic-bezier(.2,.7,.2,1) both}
+[data-reveal]:not(.visivel){opacity:0}
+[data-reveal].visivel{animation:sobe .85s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
+.wpp{animation:pulso 2.6s 2s infinite}
+.modal.aberto{animation:aparece .25s ease both}
+.modal.aberto .modal-box{animation:sobe .4s cubic-bezier(.2,.7,.2,1) both}
+.sobre-visual .retrato{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.sobre-visual:hover .retrato{transform:scale(1.04)}
+.btn-vinho{position:relative;overflow:hidden}
+.btn-vinho::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn-vinho:hover::after{left:130%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}[data-reveal]{opacity:1!important}}
 </style>
 </head>
 <body>
@@ -343,7 +379,7 @@ footer a:hover{color:#fff}
         <a class="btn btn-branco" href="#imoveis">Ver imóveis</a>
         <a class="btn btn-linha" href="#anuncie">Quero anunciar meu imóvel</a>
       </div>
-      <div class="hero-selo" aria-hidden="true"><img src="assets/selo.png" alt=""></div>
+      <div class="hero-selo" aria-hidden="true"><img class="anel" src="assets/selo-anel.png" alt=""><img src="assets/selo-centro.png" alt=""></div>
     </div>
   </section>
 
@@ -375,7 +411,7 @@ footer a:hover{color:#fff}
 
       <div class="numeros">
         <div><strong>10 anos</strong><span>de experiência no mercado imobiliário</span></div>
-        <div><strong id="nImoveis">25</strong><span>imóveis selecionados no litoral</span></div>
+        <div><strong id="nImoveis">84</strong><span>imóveis à venda no litoral</span></div>
         <div><strong id="nBairros">8</strong><span>bairros em João Pessoa e Cabedelo</span></div>
         <div><strong>100%</strong><span>atendimento personalizado</span></div>
       </div>
@@ -399,8 +435,8 @@ footer a:hover{color:#fff}
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <span class="eyebrow">Imóveis em destaque</span>
-          <h2 id="tituloImoveis">Oportunidades selecionadas</h2>
+          <span class="eyebrow">Nossos imóveis</span>
+          <h2 id="tituloImoveis">Todos os imóveis</h2>
           <div class="filtros-ativos" id="filtrosAtivos" style="margin-top:12px"></div>
         </div>
         <label class="ordenar"><span class="eyebrow" style="display:block;margin-bottom:6px;color:var(--tinta3)">Ordenar</span>
@@ -408,6 +444,7 @@ footer a:hover{color:#fff}
             <option value="destaque">Destaques primeiro</option>
             <option value="menor">Menor preço</option>
             <option value="maior">Maior preço</option>
+            <option value="recentes">Mais recentes</option>
             <option value="area">Maior área</option>
           </select>
         </label>
@@ -554,7 +591,7 @@ footer a:hover{color:#fff}
   <div class="modal-box">
     <button class="fechar" id="mFechar" aria-label="Fechar">×</button>
     <div class="galeria-col">
-      <div class="galeria" id="mGaleria" style="flex:1">
+      <div class="galeria" id="mGaleria">
         <img id="mFoto" alt="">
         <button class="gal-nav ant" id="mAnt" aria-label="Foto anterior">‹</button>
         <button class="gal-nav prox" id="mProx" aria-label="Próxima foto">›</button>
@@ -568,8 +605,11 @@ footer a:hover{color:#fff}
       <div class="tags" id="mTags"></div>
       <div class="preco"><strong id="mPreco"></strong><small id="mCond"></small></div>
       <div class="det-specs" id="mSpecs"></div>
+      <div class="det-acoes">
       <a class="btn btn-vinho" id="mWpp" href="#" target="_blank" rel="noopener"><svg><use href="#i-wpp"/></svg>Quero saber mais</a>
       <a class="btn btn-linha" id="mVisita" href="#" target="_blank" rel="noopener">Agendar uma visita</a>
+      </div>
+      <div class="desc" id="mDesc"></div>
       <p class="obs" id="mObs"></p>
     </div>
   </div>
@@ -591,6 +631,25 @@ footer a:hover{color:#fff}
   const menu = $('#menu'), burger = $('#burger');
   burger.addEventListener('click', () => { const ab = menu.classList.toggle('aberto'); burger.setAttribute('aria-expanded', ab); });
   menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.remove('aberto'); burger.setAttribute('aria-expanded', false); } });
+
+  // ── Animações ao rolar ──
+  const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window);
+  const io = semMovimento ? null : new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('visivel'); io.unobserve(e.target);
+    if (e.target.dataset.conta !== undefined) contar(e.target);
+  }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  function observar(el){ if (semMovimento) { el.classList.add('visivel'); return; } io.observe(el); }
+  function contar(el){
+    const alvo = el.querySelector('strong'); const m = alvo.textContent.match(/^(\d+)(.*)$/); if (!m) return;
+    const fim = +m[1], suf = m[2], t0 = performance.now(), dur = 1400;
+    const passo = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); alvo.textContent = Math.round(fim * e) + suf; if (p < 1) requestAnimationFrame(passo); };
+    requestAnimationFrame(passo);
+  }
+  // Menu encolhe ao rolar
+  const header = document.querySelector('header.nav');
+  const aoRolar = () => header.classList.toggle('rolou', window.scrollY > 40);
+  window.addEventListener('scroll', aoRolar, { passive: true }); aoRolar();
 
   // Dados
   const IM = (window.IMOVEIS || []).map(i => {
@@ -622,7 +681,10 @@ footer a:hover{color:#fff}
 
   // Estado de filtros
   const F = { finalidade: '', tipo: '', bairro: '', quartos: '', valor: '' };
-  let limite = 9;
+  const POR_PAGINA = 12;
+  let limite = POR_PAGINA;
+  const jaVistos = new Set();
+  const reset = () => { limite = POR_PAGINA; jaVistos.clear(); };
 
   function lerForm(){
     F.finalidade = $('#fFinalidade').value; F.tipo = $('#fTipo').value; F.bairro = $('#fBairro').value;
@@ -645,6 +707,7 @@ footer a:hover{color:#fff}
     if (o === 'menor') r.sort((a, b) => (a.preco || 1e12) - (b.preco || 1e12));
     else if (o === 'maior') r.sort((a, b) => (b.preco || 0) - (a.preco || 0));
     else if (o === 'area') r.sort((a, b) => b.areaNum - a.areaNum);
+    else if (o === 'recentes') r.sort((a, b) => b.cadastro.localeCompare(a.cadastro));
     return r;
   }
 
@@ -656,7 +719,8 @@ footer a:hover{color:#fff}
       i.vagas ? `<span><svg><use href="#i-carro"/></svg>${i.vagas}</span>` : '',
       `<span><svg><use href="#i-area"/></svg>${fmtArea(i.areaNum)}</span>`
     ].join('');
-    return `<article class="card" tabindex="0" data-cod="${i.codigo}" aria-label="${esc(i.nome)} em ${esc(i.bairro)}">
+    const novo = !jaVistos.has(i.codigo);
+    return `<article class="card"${novo ? ' data-reveal' : ''} tabindex="0" data-cod="${i.codigo}" aria-label="${esc(i.nome)} em ${esc(i.bairro)}">
       <div class="card-foto">
         <img src="${esc(i.fotos[0] || 'assets/logo-simbolo.png')}" alt="${esc(i.nome)} — ${esc(i.bairro)}" loading="lazy">
         ${selo}
@@ -679,11 +743,15 @@ footer a:hover{color:#fff}
     if (!r.length) {
       g.innerHTML = `<div class="vazio"><h3>Nenhum imóvel em destaque com esses filtros</h3><p>Temos outras opções que ainda não estão no site. Conte o que você procura e a Jéssicca encontra para você.</p><a class="btn btn-vinho" target="_blank" rel="noopener" href="${linkWpp('Olá, Jéssicca! Procuro um imóvel com este perfil: ' + resumoFiltros())}"><svg><use href="#i-wpp"/></svg>Pedir uma busca personalizada</a></div>`;
     } else {
-      g.innerHTML = r.slice(0, limite).map(card).join('');
+      const vis = r.slice(0, limite);
+      g.innerHTML = vis.map(card).join('');
+      let k = 0;
+      g.querySelectorAll('.card[data-reveal]').forEach(c => { c.style.setProperty('--d', (k++ % 3) * 0.09 + 's'); observar(c); });
+      vis.forEach(i => jaVistos.add(i.codigo));
     }
     $('#maisWrap').style.display = r.length > limite ? '' : 'none';
     // Títulos e chips
-    const t = F.finalidade === 'Venda' ? 'Imóveis à venda' : F.finalidade === 'Aluguel' ? 'Imóveis para alugar' : 'Oportunidades selecionadas';
+    const t = F.finalidade === 'Venda' ? 'Imóveis à venda' : F.finalidade === 'Aluguel' ? 'Imóveis para alugar' : 'Todos os imóveis';
     $('#tituloImoveis').textContent = F.bairro ? `${t} no ${F.bairro}` : t;
     const chips = [];
     if (F.finalidade) chips.push(F.finalidade === 'Venda' ? 'Comprar' : 'Alugar');
@@ -694,7 +762,7 @@ footer a:hover{color:#fff}
     $('#filtrosAtivos').innerHTML = `<span>${r.length} ${r.length === 1 ? 'imóvel' : 'imóveis'}</span>` +
       chips.map(c => `<span class="chip">${esc(c)}</span>`).join('') +
       (chips.length ? '<button class="limpar" id="limpar">Limpar filtros</button>' : '');
-    const l = $('#limpar'); if (l) l.onclick = () => { Object.keys(F).forEach(k => F[k] = ''); escreverForm(); limite = 9; render(); marcarBairro(); };
+    const l = $('#limpar'); if (l) l.onclick = () => { Object.keys(F).forEach(k => F[k] = ''); escreverForm(); reset(); render(); marcarBairro(); };
   }
   function resumoFiltros(){
     const p = [];
@@ -710,16 +778,16 @@ footer a:hover{color:#fff}
   }
   const irParaImoveis = () => document.getElementById('imoveis').scrollIntoView({ behavior: 'smooth' });
 
-  $('#formBusca').addEventListener('submit', e => { e.preventDefault(); lerForm(); limite = 9; render(); marcarBairro(); irParaImoveis(); });
-  $('#ordem').addEventListener('change', render);
-  $('#btnMais').addEventListener('click', () => { limite += 9; render(); });
+  $('#formBusca').addEventListener('submit', e => { e.preventDefault(); lerForm(); reset(); render(); marcarBairro(); irParaImoveis(); });
+  $('#ordem').addEventListener('change', () => { reset(); render(); });
+  $('#btnMais').addEventListener('click', () => { limite += POR_PAGINA; render(); });
   $('#listaBairros').addEventListener('click', e => {
     const b = e.target.closest('.bairro'); if (!b) return;
     F.bairro = F.bairro === b.dataset.bairro ? '' : b.dataset.bairro;
-    escreverForm(); limite = 9; render(); marcarBairro(); irParaImoveis();
+    escreverForm(); reset(); render(); marcarBairro(); irParaImoveis();
   });
   document.querySelectorAll('[data-finalidade]').forEach(a => a.addEventListener('click', () => {
-    F.finalidade = a.dataset.finalidade; escreverForm(); limite = 9; render();
+    F.finalidade = a.dataset.finalidade; escreverForm(); reset(); render();
   }));
 
 
@@ -727,10 +795,11 @@ footer a:hover{color:#fff}
   const modal = $('#modal'); let atual = null, idx = 0, ultimoFoco = null;
   function mostrarFoto(n){
     idx = (n + atual.fotos.length) % atual.fotos.length;
-    $('#mFoto').src = atual.fotos[idx];
+    const f = $('#mFoto');
+    if (f.getAttribute('src') !== atual.fotos[idx]) { f.classList.add('carregando'); f.onload = () => f.classList.remove('carregando'); f.onerror = f.onload; f.src = atual.fotos[idx]; }
     $('#mFoto').alt = `${atual.nome} — foto ${idx + 1}`;
     $('#mCont').textContent = `${idx + 1} / ${atual.fotos.length}`;
-    document.querySelectorAll('#mMinis button').forEach((b, k) => b.classList.toggle('ativo', k === idx));
+    document.querySelectorAll('#mMinis button').forEach((b, k) => { b.classList.toggle('ativo', k === idx); if (k === idx) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
   }
   function abrir(cod){
     atual = IM.find(i => i.codigo === cod); if (!atual) return;
@@ -744,6 +813,8 @@ footer a:hover{color:#fff}
     $('#mSpecs').innerHTML = s.map(([k, v]) => `<div><small>${k}</small><strong>${esc(v)}</strong></div>`).join('');
     $('#mWpp').href = linkWpp(`Olá, Jéssicca! Tenho interesse no imóvel Cód. ${atual.codigo} — ${atual.nome} (${atual.bairro}). Pode me passar mais informações?`);
     $('#mVisita').href = linkWpp(`Olá, Jéssicca! Gostaria de agendar uma visita ao imóvel Cód. ${atual.codigo} — ${atual.nome} (${atual.bairro}).`);
+    $('#mDesc').innerHTML = atual.descricao ? '<strong>Descrição do imóvel</strong>\n' + esc(atual.descricao).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>') : '';
+    $('#mDesc').scrollTop = 0; document.querySelector('.modal-box').scrollTop = 0; document.querySelector('.det').scrollTop = 0;
     $('#mObs').textContent = 'Valores e disponibilidade sujeitos a confirmação. Endereço completo informado no atendimento.';
     $('#mMinis').innerHTML = atual.fotos.map((f, k) => `<button aria-label="Ver foto ${k + 1}"><img src="${esc(f)}" alt="" loading="lazy"></button>`).join('');
     document.querySelectorAll('#mMinis button').forEach((b, k) => b.onclick = () => mostrarFoto(k));
@@ -776,6 +847,17 @@ footer a:hover{color:#fff}
   });
 
   render();
+
+  // Marca e observa os blocos que surgem ao rolar
+  const grupos = ['.sec-head', '.bairro', '.pilar', '.servico', '.contato-item', '.sobre-visual', '.sobre-texto', '.anuncie-grid > *', '.rod-grid > *'];
+  grupos.forEach(sel => document.querySelectorAll(sel).forEach(el => {
+    const irmaos = [...el.parentNode.children].filter(x => x.matches(sel));
+    el.setAttribute('data-reveal', ''); el.style.setProperty('--d', Math.min(irmaos.indexOf(el), 6) * 0.08 + 's'); observar(el);
+  }));
+  document.querySelectorAll('.numeros > div').forEach((el, k) => {
+    el.setAttribute('data-reveal', ''); el.dataset.conta = ''; el.style.setProperty('--d', k * 0.1 + 's');
+    if (semMovimento) el.classList.add('visivel'); else io.observe(el);
+  });
 })();
 </script>
 </body>
