@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taylor Imóveis · Imóveis de alto padrão em São Paulo, Portugal e Miami</title>
+  <meta name="description" content="Há mais de 30 anos a Taylor Imóveis conecta clientes do Brasil e do exterior aos imóveis mais exclusivos de São Paulo, Portugal e Miami." />
+  <meta name="theme-color" content="#072C21" />
+  <link rel="icon" type="image/png" href="./img/logo-footer.png" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <!-- Abertura -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <img src="./img/logo-footer.png" alt="" class="loader__crest" />
+      <span class="loader__line"></span>
+      <span class="loader__word">TAYLOR</span>
+    </div>
+  </div>
+
+  <!-- Cabeçalho -->
+  <header class="header" id="topo">
+    <div class="topbar">
+      <div class="container topbar__inner">
+        <span class="topbar__cities">São Paulo <i>·</i> Portugal <i>·</i> Miami</span>
+        <div class="topbar__contacts">
+          <a data-tel href="#"><i class="ti ti-phone"></i><span data-text="telefone"></span></a>
+          <a data-wa href="#" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i><span data-text="whatsapp"></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="container nav">
+      <a href="#topo" class="nav__logo" aria-label="Taylor Imóveis, início">
+        <img src="./img/logo-header.png" alt="Taylor Imóveis" width="944" height="188" />
+      </a>
+      <nav class="nav__menu" aria-label="Principal">
+        <a href="https://taylorimoveis.com/imoveis/venda/">Comprar</a>
+        <a href="https://taylorimoveis.com/imoveis/aluguel/">Alugar</a>
+        <a href="https://taylorimoveis.com/imoveis/venda/estagio-lancamento">Lançamentos</a>
+        <a href="#praia-campo">Praia &amp; Campo</a>
+        <a href="#internacional">Internacional</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a href="https://taylorimoveis.com/cadastre-seu-imovel" class="btn btn--outline nav__cta">Anuncie seu imóvel</a>
+      <button class="nav__burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- Menu mobile -->
+  <div class="mobile-menu" aria-hidden="true">
+    <nav>
+      <a href="https://taylorimoveis.com/imoveis/venda/">Comprar</a>
+      <a href="https://taylorimoveis.com/imoveis/aluguel/">Alugar</a>
+      <a href="https://taylorimoveis.com/imoveis/venda/estagio-lancamento">Lançamentos</a>
+      <a href="#praia-campo">Praia &amp; Campo</a>
+      <a href="#internacional">Internacional</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+      <a href="https://taylorimoveis.com/cadastre-seu-imovel" class="btn btn--gold">Anuncie seu imóvel</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__media">
+        <img src="./img/fachada.jpg" alt="Fachada da sede da Taylor Imóveis na Vila Nova Conceição ao entardecer" class="hero__img" />
+      </div>
+      <div class="hero__shade"></div>
+      <div class="container hero__content">
+        <p class="eyebrow hero__eyebrow"><span class="eyebrow__line"></span>Imobiliária de alto padrão há mais de 30 anos</p>
+        <h1 class="hero__title">Encontre o imóvel perfeito com quem entende de <em>alto padrão</em></h1>
+        <p class="hero__lead">Conectamos clientes do Brasil e do exterior aos imóveis mais exclusivos de São Paulo, com atendimento multilíngue, discreto e sob medida.</p>
+
+        <form class="search" id="busca" autocomplete="off">
+          <div class="search__tabs" role="tablist">
+            <button type="button" role="tab" class="search__tab is-active" data-fin="venda" aria-selected="true">Comprar</button>
+            <button type="button" role="tab" class="search__tab" data-fin="aluguel" aria-selected="false">Alugar</button>
+            <span class="search__pill"></span>
+          </div>
+          <div class="search__fields">
+            <label class="search__field">
+              <span>Tipo de imóvel</span>
+              <select name="tipo">
+                <option value="">Todos os tipos</option>
+                <option value="casa">Casa</option>
+                <option value="apartamento">Apartamento</option>
+                <option value="cobertura">Cobertura</option>
+                <option value="casa-de-condominio">Casa de condomínio</option>
+                <option value="terreno">Terreno</option>
+              </select>
+            </label>
+            <label class="search__field">
+              <span>Bairro</span>
+              <select name="bairro" id="busca-bairro">
+                <option value="">Todos os bairros</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn--gold search__btn"><i class="ti ti-search"></i>Buscar imóveis</button>
+          </div>
+          <a href="https://taylorimoveis.com/imoveis/" class="search__adv">Busca avançada <i class="ti ti-arrow-up-right"></i></a>
+        </form>
+      </div>
+      <a href="#numeros" class="hero__scroll" aria-label="Rolar para baixo"><span></span></a>
+    </section>
+
+    <!-- Números -->
+    <section class="stats" id="numeros">
+      <div class="container stats__grid">
+        <div class="stat"><strong><span data-count="30">0</span>+</strong><span>anos no mercado de alto padrão</span></div>
+        <div class="stat"><strong><span data-count="3">0</span></strong><span>países: Brasil, Portugal e Estados Unidos</span></div>
+        <div class="stat"><strong><span data-count="10">0</span></strong><span>bairros nobres em destaque em São Paulo</span></div>
+        <div class="stat"><strong>100%</strong><span>atendimento sob medida, com sigilo absoluto</span></div>
+      </div>
+    </section>
+
+    <!-- Destaques SP -->
+    <section class="section" id="destaques">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__line"></span>01 · Seleção Taylor</p>
+            <h2 class="section__title" data-split>Imóveis em destaque em São Paulo</h2>
+          </div>
+          <div class="slider-nav">
+            <button class="slider-nav__btn" data-prev="destaques" aria-label="Anterior"><i class="ti ti-arrow-left"></i></button>
+            <button class="slider-nav__btn" data-next="destaques" aria-label="Próximo"><i class="ti ti-arrow-right"></i></button>
+          </div>
+        </div>
+        <div class="swiper" data-swiper="destaques"><div class="swiper-wrapper" id="lista-destaques"></div></div>
+        <div class="slider-progress"><span data-progress="destaques"></span></div>
+        <div class="section__foot">
+          <a href="https://taylorimoveis.com/imoveis/" class="link-arrow">Ver todos os imóveis <i class="ti ti-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bairros -->
+    <section class="bairros" id="bairros">
+      <div class="container bairros__intro">
+        <p class="eyebrow"><span class="eyebrow__line"></span>02 · Onde morar</p>
+        <h2 class="section__title" data-split>Os endereços mais desejados de São Paulo</h2>
+        <p class="section__lead">Uma curadoria que considera estilo de vida, localização e valorização para apresentar o melhor de cada bairro.</p>
+      </div>
+      <div class="bairros__track-wrap">
+        <div class="bairros__track" id="lista-bairros"></div>
+      </div>
+      <div class="marquee" aria-hidden="true"><div class="marquee__inner" id="marquee"></div></div>
+    </section>
+
+    <!-- Praia e Campo -->
+    <section class="section section--dark" id="praia-campo">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span>03 · Exclusivos</p>
+            <h2 class="section__title" data-split>Refúgios na praia e no campo</h2>
+          </div>
+          <div class="filter" data-filter="praia">
+            <button class="filter__btn is-active" data-value="todos">Todos</button>
+            <button class="filter__btn" data-value="Praia">Praia</button>
+            <button class="filter__btn" data-value="Campo">Campo</button>
+          </div>
+        </div>
+        <div class="swiper" data-swiper="praia"><div class="swiper-wrapper" id="lista-praia"></div></div>
+        <div class="section__foot section__foot--split">
+          <div class="slider-nav">
+            <button class="slider-nav__btn slider-nav__btn--light" data-prev="praia" aria-label="Anterior"><i class="ti ti-arrow-left"></i></button>
+            <button class="slider-nav__btn slider-nav__btn--light" data-next="praia" aria-label="Próximo"><i class="ti ti-arrow-right"></i></button>
+          </div>
+          <a href="https://taylorimoveis.com/imoveis-exclusivos-na-praia-ou-no-campo" class="link-arrow link-arrow--light">Ver todos os exclusivos <i class="ti ti-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="about section" id="sobre">
+      <div class="container about__grid">
+        <div class="about__media">
+          <div class="about__frame"><img src="./img/fachada.jpg" alt="Sede da Taylor Imóveis" /></div>
+          <div class="about__badge">
+            <img src="./img/logo-footer.png" alt="" />
+            <span>Há mais de<br /><strong>30 anos</strong></span>
+          </div>
+        </div>
+        <div class="about__text">
+          <p class="eyebrow"><span class="eyebrow__line"></span>04 · Sobre nós</p>
+          <h2 class="section__title" data-split>Experiência, confiança e alto padrão</h2>
+          <p data-reveal>Há mais de três décadas, a Taylor Imóveis assessora brasileiros e estrangeiros na compra e locação de imóveis de alto padrão, oferecendo um serviço verdadeiramente sob medida. Nossa equipe de consultores experientes e multilíngues dedica-se a entender cada detalhe do seu projeto de vida ou investimento.</p>
+          <p data-reveal>Atuamos nos bairros mais nobres de São Paulo, selecionando casas e apartamentos que unem requinte, conforto e localização estratégica.</p>
+          <ul class="pillars">
+            <li data-reveal><i class="ti ti-language"></i><div><strong>Multilíngue</strong><span>Atendimento para clientes do Brasil e do exterior.</span></div></li>
+            <li data-reveal><i class="ti ti-lock"></i><div><strong>Sigilo absoluto</strong><span>Discrição em cada etapa da negociação.</span></div></li>
+            <li data-reveal><i class="ti ti-diamond"></i><div><strong>Curadoria</strong><span>Imóveis selecionados pelo estilo e pela localização.</span></div></li>
+          </ul>
+          <a href="#contato" class="btn btn--green">Fale com um consultor</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Internacional -->
+    <section class="section section--sand" id="internacional">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__line"></span>05 · Internacional</p>
+            <h2 class="section__title" data-split>Do Brasil para Portugal e Miami</h2>
+            <p class="section__lead">Uma seleção de imóveis de alto padrão em Lisboa, no Algarve e em Brickell.</p>
+          </div>
+          <div class="filter" data-filter="intl">
+            <button class="filter__btn is-active" data-value="Portugal">Portugal</button>
+            <button class="filter__btn" data-value="Miami">Miami</button>
+          </div>
+        </div>
+        <div class="intl" id="lista-intl"></div>
+        <div class="section__foot">
+          <a href="https://taylorimoveis.com/portugal" class="link-arrow" id="intl-link">Ver todos em Portugal <i class="ti ti-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="contato">
+      <div class="cta__bg"><img src="./img/p2.jpg" alt="" /></div>
+      <div class="container cta__grid">
+        <div class="cta__text">
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span>Fale conosco</p>
+          <h2 class="section__title" data-split>Converse com um consultor Taylor</h2>
+          <p>Conte o que você procura. Um de nossos consultores entra em contato com as melhores opções e condições.</p>
+          <div class="cta__contacts">
+            <a data-wa href="#" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i><span data-text="whatsapp"></span></a>
+            <a data-tel href="#"><i class="ti ti-phone"></i><span data-text="telefone"></span></a>
+            <a data-mail href="#"><i class="ti ti-mail"></i><span data-text="email"></span></a>
+          </div>
+        </div>
+        <form class="callback" id="callback">
+          <h3>Nós ligamos para você</h3>
+          <label>Nome<input name="nome" required placeholder="Seu nome" autocomplete="name" /></label>
+          <label>Telefone<input name="telefone" required type="tel" placeholder="(11) 90000-0000" autocomplete="tel" /></label>
+          <label>O que você procura?
+            <select name="interesse">
+              <option>Comprar um imóvel</option>
+              <option>Alugar um imóvel</option>
+              <option>Vender ou alugar meu imóvel</option>
+              <option>Imóveis em Portugal ou Miami</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn--gold"><i class="ti ti-brand-whatsapp"></i>Enviar pelo WhatsApp</button>
+          <small>Ao enviar, abrimos o WhatsApp com sua mensagem pronta. Nenhum dado é guardado neste site.</small>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="duvidas">
+      <div class="container faq">
+        <div class="faq__intro">
+          <p class="eyebrow"><span class="eyebrow__line"></span>06 · Dúvidas</p>
+          <h2 class="section__title" data-split>Perguntas frequentes</h2>
+          <p class="section__lead">Não encontrou o que procurava? Fale com a gente pelo WhatsApp.</p>
+          <a data-wa href="#" target="_blank" rel="noopener" class="link-arrow">Chamar no WhatsApp <i class="ti ti-arrow-right"></i></a>
+        </div>
+        <div class="faq__list" id="lista-faq"></div>
+      </div>
+    </section>
+
+    <!-- Presença -->
+    <section class="section section--tight" id="presenca">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__line"></span>07 · Presença</p>
+            <h2 class="section__title" data-split>Onde a Taylor está</h2>
+          </div>
+        </div>
+        <div class="places">
+          <a class="place" href="https://www.google.com/maps/search/?api=1&query=Av.+Ant%C3%B4nio+Joaquim+de+Moura+Andrade%2C+552+S%C3%A3o+Paulo" target="_blank" rel="noopener">
+            <img src="./img/bairro-1.jpg" alt="Vila Nova Conceição, onde fica a sede" />
+            <div class="place__info"><span class="place__tag">Sede</span><h3>São Paulo</h3><p><i class="ti ti-map-pin"></i>Av. Antônio Joaquim de Moura Andrade, 552 · Vila Nova Conceição</p></div>
+          </a>
+          <a class="place" href="https://taylorimoveis.com/portugal">
+            <img src="./img/int5.jpg" alt="Imóvel em Lisboa" />
+            <div class="place__info"><span class="place__tag">Internacional</span><h3>Portugal</h3><p><i class="ti ti-map-pin"></i>Lisboa, Algarve e arredores</p></div>
+          </a>
+          <a class="place" href="https://taylorimoveis.com/miami">
+            <img src="./img/int8.jpg" alt="Imóvel em Miami" />
+            <div class="place__info"><span class="place__tag">Internacional</span><h3>Miami</h3><p><i class="ti ti-map-pin"></i>Brickell e South Brickell</p></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <img src="./img/logo-footer.png" alt="Taylor Imóveis" class="footer__crest" />
+        <p>Imóveis de alto padrão em São Paulo, Portugal e Miami.</p>
+        <div class="footer__social" id="sociais"></div>
+      </div>
+      <div>
+        <h4>Imóveis</h4>
+        <a href="https://taylorimoveis.com/imoveis/venda/">Comprar</a>
+        <a href="https://taylorimoveis.com/imoveis/aluguel/">Alugar</a>
+        <a href="https://taylorimoveis.com/imoveis/venda/estagio-lancamento">Lançamentos</a>
+        <a href="https://taylorimoveis.com/imoveis/aluguel/comercial+loja+salas-comerciais">Comercial</a>
+        <a href="https://taylorimoveis.com/cadastre-seu-imovel">Anuncie seu imóvel</a>
+      </div>
+      <div>
+        <h4>Taylor</h4>
+        <a href="#sobre">Sobre nós</a>
+        <a href="https://taylorimoveis.com/portugal">Portugal</a>
+        <a href="https://taylorimoveis.com/miami">Miami</a>
+        <a href="https://taylorimoveis.com/cliente">Central do cliente</a>
+        <a href="https://taylorimoveis.com/politica-privacidade-termos-de-uso">Privacidade e termos</a>
+      </div>
+      <div class="footer__contact">
+        <h4>Contato</h4>
+        <a data-tel href="#"><span data-text="telefone"></span></a>
+        <a data-wa href="#" target="_blank" rel="noopener">WhatsApp <span data-text="whatsapp"></span></a>
+        <a data-mail href="#"><span data-text="email"></span></a>
+        <p><span data-text="endereco"></span><br /><span data-text="bairro"></span></p>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="ano"></span> Taylor Imóveis. Todos os direitos reservados.</span>
+      <span>CRECI <span data-text="creci"></span> · CNPJ <span data-text="cnpj"></span></span>
+    </div>
+  </footer>
+
+  <a data-wa href="#" target="_blank" rel="noopener" class="wa-float" aria-label="Conversar pelo WhatsApp"><i class="ti ti-brand-whatsapp"></i></a>
+</body>
+</html>
