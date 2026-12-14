@@ -140,7 +140,10 @@ nav.menu a:hover::after{right:0}
 .sobre-visual{position:relative;aspect-ratio:4/5;border-radius:24px;background:linear-gradient(160deg,var(--vinho) 0%,var(--vinho-esc) 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .sobre-visual img.simbolo{width:58%;filter:brightness(0) invert(1);opacity:.95}
 .sobre-visual::before{content:"";position:absolute;width:140%;height:140%;border:1px solid rgba(255,255,255,.12);border-radius:50%;top:-60%;right:-70%}
-.sobre-visual .assinatura{position:absolute;left:28px;bottom:26px;right:28px;color:#fff}
+.sobre-visual .retrato{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;z-index:1}
+.sobre-visual.com-foto .simbolo{display:none}
+.sobre-visual.com-foto::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(89,2,2,0) 55%,rgba(60,4,3,.88) 100%)}
+.sobre-visual .assinatura{position:absolute;left:28px;bottom:26px;right:28px;color:#fff;z-index:3}
 .sobre-visual .assinatura strong{font-family:var(--serif);font-size:26px;display:block}
 .sobre-visual .assinatura span{font-size:14px;color:#F6C9C2}
 .sobre-texto p{color:var(--tinta2);margin-top:18px;font-size:17px}
@@ -412,6 +415,8 @@ footer a:hover{color:#fff}
     <div class="wrap sobre-grid">
       <div class="sobre-visual">
         <img class="simbolo" src="assets/logo-simbolo.png" alt="" aria-hidden="true">
+        <!-- Foto da Jéssicca: salve como assets/jessicca.jpg (retrato, mín. 900×1125 px). Sem o arquivo, aparece o símbolo. -->
+        <img class="retrato" src="assets/jessicca.jpg" alt="Jéssicca Araújo, corretora de imóveis em João Pessoa" onload="this.parentNode.classList.add('com-foto')" onerror="this.remove()">
         <div class="assinatura"><strong>Jéssicca Araújo</strong><span>Corretora de imóveis · CRECI 19.313</span></div>
       </div>
       <div class="sobre-texto">
