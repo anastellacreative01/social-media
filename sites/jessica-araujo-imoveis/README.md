@@ -12,3 +12,12 @@ Fotos dos imóveis vêm direto do CDN do Imoview (`cdn.imoview.com.br`).
 Para publicar: envie a pasta inteira para qualquer hospedagem estática (Hostinger, Netlify, Vercel, GitHub Pages).
 
 Animações: entrada da abertura, zoom lento da praia, anel do selo girando, blocos surgindo ao rolar, números contando, menu que encolhe e pulso no WhatsApp. Tudo é desligado para quem pede "reduzir movimento" no sistema.
+
+## Prévia e publicação
+
+- Prévia para compartilhar (GitHub Pages, fora do Google): https://anastellacreative01.github.io/social-media/jessica-araujo-imoveis/
+- Link direto para um imóvel: `?imovel=<código>`, ex.: `.../?imovel=146`.
+- Para publicar no domínio oficial, envie todos os arquivos desta pasta (inclusive `.htaccess`) para a raiz da hospedagem e aponte o DNS de `www.jessicaaraujoimoveis.com.br` para ela.
+  - Hostinger/cPanel (Apache): o `.htaccess` força HTTPS + www, redireciona os endereços antigos e liga compressão/cache.
+  - Netlify/Cloudflare Pages: use `_redirects`. Vercel: use `vercel.json`.
+- Depois de publicar: cadastre o site no Google Search Console e envie o `sitemap.xml`.
