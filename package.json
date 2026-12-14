@@ -1,0 +1,34 @@
+{
+  "name": "creativeimob-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "format": "prettier --write \"**/*.{html,css,js}\""
+  },
+  "browserslist": [
+    "defaults"
+  ],
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/dm-mono": "^5.3.1",
+    "@tabler/icons-webfont": "^3.59.0",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "lottie-web": "^5.13.0",
+    "motion": "^15.0.2",
+    "swiper": "^14.5.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.3",
+    "vite-plugin-image-optimizer": "^2.0.3"
+  }
+}
