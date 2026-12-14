@@ -18,7 +18,7 @@ Instalar tudo (depois de clonar): `npm install`
 - **Three.js**: gráficos e efeitos 3D
 - **Lottie**: animações vetoriais exportadas do After Effects ou do LottieFiles
 - **Swiper**: carrosséis e sliders
-- **Tabler Icons**, **DM Sans** e **DM Mono**: ícones e fontes, servidos localmente
+- **Tabler Icons**, **Geist** e **DM Mono**: ícones e fontes, servidos localmente
 - **Sharp** e **vite-plugin-image-optimizer**: compressão automática de imagens
 - **Prettier**: formatação do código
 
