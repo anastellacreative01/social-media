@@ -67,8 +67,8 @@ nav.menu a:hover::after{right:0}
 
 /* ── HERO ── */
 .hero{position:relative;min-height:640px;display:flex;align-items:center;color:#fff;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:var(--vinho-esc) center/cover no-repeat}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(40,6,4,.9) 0%,rgba(89,2,2,.72) 45%,rgba(89,2,2,.15) 100%)}
+.hero-bg{position:absolute;inset:0;background:var(--vinho-esc) url("assets/praia-bessa.jpg") 60% center/cover no-repeat}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(45,6,4,.88) 0%,rgba(70,8,6,.66) 36%,rgba(40,6,4,.12) 64%,rgba(0,0,0,0) 100%),linear-gradient(0deg,rgba(30,10,8,.35) 0%,rgba(0,0,0,0) 30%)}
 .hero .wrap{position:relative;width:100%;padding-top:80px;padding-bottom:120px}
 .hero .eyebrow{color:#F6C9C2}
 .hero h1{font-size:clamp(40px,6vw,68px);max-width:720px;margin:16px 0 20px}
@@ -77,7 +77,8 @@ nav.menu a:hover::after{right:0}
 .hero-acoes{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
 .hero .btn-linha{border-color:#fff;color:#fff}
 .hero .btn-linha:hover{background:#fff;color:var(--vinho-esc)}
-.hero-selo{position:absolute;right:24px;top:50%;transform:translateY(-58%);width:300px;filter:brightness(0) invert(1) drop-shadow(0 4px 18px rgba(0,0,0,.5));opacity:.92;pointer-events:none}
+.hero-selo{position:absolute;right:24px;top:50%;transform:translateY(-58%);width:270px;height:270px;border-radius:50%;background:rgba(89,2,2,.82);box-shadow:0 20px 50px -18px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.hero-selo img{width:84%;filter:brightness(0) invert(1)}
 
 /* ── BUSCA ── */
 .busca{position:relative;z-index:5;margin-top:-64px}
@@ -262,6 +263,8 @@ footer a:hover{color:#fff}
   header.nav .wrap{height:72px}
   nav.menu.aberto{top:72px}
   .hero{min-height:560px}
+  .hero-bg{background-position:38% center}
+  .hero-bg::after{background:linear-gradient(180deg,rgba(45,6,4,.78) 0%,rgba(60,8,6,.62) 60%,rgba(45,6,4,.55) 100%)}
   .busca form{grid-template-columns:1fr 1fr;padding:18px}
   .busca .btn{grid-column:span 2}
   .busca .campo.full-mob{grid-column:span 2}
@@ -331,7 +334,7 @@ footer a:hover{color:#fff}
 
 <main id="inicio">
   <section class="hero">
-    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-bg" id="heroBg" role="img" aria-label="Praia do Bessa, em João Pessoa"></div>
     <div class="wrap">
       <span class="eyebrow">Imobiliária em João Pessoa e Cabedelo</span>
       <h1>Qualidade de vida começa no <em>endereço certo.</em></h1>
@@ -340,7 +343,7 @@ footer a:hover{color:#fff}
         <a class="btn btn-branco" href="#imoveis">Ver imóveis</a>
         <a class="btn btn-linha" href="#anuncie">Quero anunciar meu imóvel</a>
       </div>
-      <img class="hero-selo" src="assets/selo.png" alt="" aria-hidden="true">
+      <div class="hero-selo" aria-hidden="true"><img src="assets/selo.png" alt=""></div>
     </div>
   </section>
 
@@ -719,9 +722,6 @@ footer a:hover{color:#fff}
     F.finalidade = a.dataset.finalidade; escreverForm(); limite = 9; render();
   }));
 
-  // Hero com foto de um imóvel em destaque
-  const heroImg = (IM.find(i => i.codigo === 146) || IM[0] || {}).fotos;
-  if (heroImg && heroImg[0]) $('#heroBg').style.backgroundImage = `url("${heroImg[0]}")`;
 
   // Modal de detalhes
   const modal = $('#modal'); let atual = null, idx = 0, ultimoFoco = null;
