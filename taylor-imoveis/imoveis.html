@@ -8,9 +8,9 @@
   <meta name="description" content="Casas e apartamentos de alto padrão em São Paulo, na praia, no campo, em Portugal e em Miami." />
   <meta name="theme-color" content="#072C21" />
   <link rel="icon" type="image/png" href="../assets/logo-footer-CXKUNMIi.png" />
-  <script type="module" crossorigin src="../assets/taylor_imoveis-ZTusI7Dq.js"></script>
-  <link rel="modulepreload" crossorigin href="../assets/layout-ADBVZf9g.js">
-  <link rel="stylesheet" crossorigin href="../assets/layout-D11DbLXF.css">
+  <script type="module" crossorigin src="../assets/taylor_imoveis-s-yxMj5y.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/layout-BZ-3nfFi.js">
+  <link rel="stylesheet" crossorigin href="../assets/layout-DySna7tT.css">
 </head>
 <body>
   <main>
@@ -47,21 +47,23 @@
                 <option value="apartamento">Apartamento</option>
               </select>
             </label>
-            <label class="select"><span>Quartos</span>
+            <label class="select"><span>Tipologia</span>
               <select name="quartos">
                 <option value="">Qualquer</option>
-                <option value="3">3 ou mais</option>
-                <option value="4">4 ou mais</option>
-                <option value="5">5 ou mais</option>
+                <option value="2">2+ dormitórios</option>
+                <option value="3">3+ dormitórios</option>
+                <option value="4">4+ dormitórios</option>
+                <option value="5">5+ dormitórios</option>
               </select>
             </label>
-            <label class="select"><span>Ordenar por</span>
-              <select name="ordem">
-                <option value="">Destaques</option>
-                <option value="menor">Menor preço</option>
-                <option value="maior">Maior preço</option>
-                <option value="area">Maior área</option>
+            <label class="select"><span>Bairro</span>
+              <select name="bairro">
+                <option value="">Todos</option>
               </select>
+            </label>
+            <label class="ref-field"><span>Referência</span>
+              <input name="ref" inputmode="numeric" placeholder="Código" />
+              <button type="submit" aria-label="Buscar por referência"><i class="ti ti-search"></i></button>
             </label>
             <button type="button" class="listing-bar__clear" id="limpar"><i class="ti ti-x"></i>Limpar</button>
           </form>
@@ -72,7 +74,17 @@
             <h2 id="contagem">Imóveis</h2>
             <p id="contagem-sub"></p>
           </div>
-          <div class="chips" id="chips"></div>
+          <div class="listing-head__right">
+            <div class="chips" id="chips"></div>
+              <label class="select select--sort"><span>Ordenar por</span>
+                <select name="ordem" form="filtros">
+                  <option value="">Destaques</option>
+                  <option value="menor">Menor preço</option>
+                  <option value="maior">Maior preço</option>
+                  <option value="area">Maior área</option>
+                </select>
+              </label>
+          </div>
         </div>
         <div class="grid-imoveis" id="resultados"></div>
       </div>

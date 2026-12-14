@@ -8,10 +8,10 @@
   <meta name="description" content="Há mais de 30 anos a Taylor Imóveis conecta clientes do Brasil e do exterior aos imóveis mais exclusivos de São Paulo, Portugal e Miami." />
   <meta name="theme-color" content="#072C21" />
   <link rel="icon" type="image/png" href="../assets/logo-footer-CXKUNMIi.png" />
-  <script type="module" crossorigin src="../assets/taylor-yAVyXe8M.js"></script>
-  <link rel="modulepreload" crossorigin href="../assets/layout-ADBVZf9g.js">
+  <script type="module" crossorigin src="../assets/taylor-CZCVudXQ.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/layout-BZ-3nfFi.js">
   <link rel="modulepreload" crossorigin href="../assets/navigation-gkv9KnGc.js">
-  <link rel="stylesheet" crossorigin href="../assets/layout-D11DbLXF.css">
+  <link rel="stylesheet" crossorigin href="../assets/layout-DySna7tT.css">
 </head>
 <body>
   <!-- Abertura -->
@@ -39,10 +39,16 @@
         <p class="hero__lead">Conectamos clientes do Brasil e do exterior aos imóveis mais exclusivos de São Paulo, com atendimento multilíngue, discreto e sob medida.</p>
 
         <form class="search" id="busca" autocomplete="off">
-          <div class="search__tabs" role="tablist">
-            <button type="button" role="tab" class="search__tab is-active" data-fin="venda" aria-selected="true">Comprar</button>
-            <button type="button" role="tab" class="search__tab" data-fin="aluguel" aria-selected="false">Alugar</button>
-            <span class="search__pill"></span>
+          <div class="search__top">
+            <div class="search__tabs" role="tablist">
+              <button type="button" role="tab" class="search__tab is-active" data-fin="venda" aria-selected="true">Comprar</button>
+              <button type="button" role="tab" class="search__tab" data-fin="aluguel" aria-selected="false">Alugar</button>
+              <span class="search__pill"></span>
+            </div>
+            <div class="search__links">
+              <button type="button" class="search__mode" id="modo-ref"><i class="ti ti-hash"></i><span>Buscar por referência</span></button>
+              <a href="imoveis.html" class="search__adv">Busca avançada <i class="ti ti-arrow-up-right"></i></a>
+            </div>
           </div>
           <div class="search__fields">
             <label class="search__field">
@@ -55,6 +61,16 @@
               </select>
             </label>
             <label class="search__field">
+              <span>Tipologia</span>
+              <select name="quartos">
+                <option value="">Qualquer</option>
+                <option value="2">2+ dormitórios</option>
+                <option value="3">3+ dormitórios</option>
+                <option value="4">4+ dormitórios</option>
+                <option value="5">5+ dormitórios</option>
+              </select>
+            </label>
+            <label class="search__field">
               <span>Região</span>
               <select name="regiao">
                 <option value="">Todas as regiões</option>
@@ -63,9 +79,22 @@
                 <option value="internacional">Portugal e Miami</option>
               </select>
             </label>
-            <button type="submit" class="btn btn--gold search__btn"><i class="ti ti-search"></i>Buscar imóveis</button>
+            <label class="search__field">
+              <span>Bairro</span>
+              <select name="bairro" data-bairros>
+                <option value="">Todos os bairros</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn--gold search__btn"><i class="ti ti-search"></i>Buscar</button>
           </div>
-          <a href="imoveis.html" class="search__adv">Busca avançada <i class="ti ti-arrow-up-right"></i></a>
+          <div class="search__ref" hidden>
+            <label class="search__field">
+              <span>Código de referência</span>
+              <input name="ref" inputmode="numeric" placeholder="Ex.: 36659" />
+            </label>
+            <button type="submit" class="btn btn--gold search__btn"><i class="ti ti-search"></i>Buscar referência</button>
+          </div>
+          <p class="search__msg" aria-live="polite"></p>
         </form>
       </div>
       <a href="#numeros" class="hero__scroll" aria-label="Rolar para baixo"><span></span></a>
