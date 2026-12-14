@@ -22,48 +22,6 @@
     </div>
   </div>
 
-  <!-- Cabeçalho -->
-  <header class="header" id="topo">
-    <div class="topbar">
-      <div class="container topbar__inner">
-        <span class="topbar__cities">São Paulo <i>·</i> Portugal <i>·</i> Miami</span>
-        <div class="topbar__contacts">
-          <a data-tel href="#"><i class="ti ti-phone"></i><span data-text="telefone"></span></a>
-          <a data-wa href="#" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i><span data-text="whatsapp"></span></a>
-        </div>
-      </div>
-    </div>
-    <div class="container nav">
-      <a href="#topo" class="nav__logo" aria-label="Taylor Imóveis, início">
-        <img src="./img/logo-header.png" alt="Taylor Imóveis" width="944" height="188" />
-      </a>
-      <nav class="nav__menu" aria-label="Principal">
-        <a href="https://taylorimoveis.com/imoveis/venda/">Comprar</a>
-        <a href="https://taylorimoveis.com/imoveis/aluguel/">Alugar</a>
-        <a href="https://taylorimoveis.com/imoveis/venda/estagio-lancamento">Lançamentos</a>
-        <a href="#praia-campo">Praia &amp; Campo</a>
-        <a href="#internacional">Internacional</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#contato">Contato</a>
-      </nav>
-      <a href="https://taylorimoveis.com/cadastre-seu-imovel" class="btn btn--outline nav__cta">Anuncie seu imóvel</a>
-      <button class="nav__burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
-    </div>
-  </header>
-
-  <!-- Menu mobile -->
-  <div class="mobile-menu" aria-hidden="true">
-    <nav>
-      <a href="https://taylorimoveis.com/imoveis/venda/">Comprar</a>
-      <a href="https://taylorimoveis.com/imoveis/aluguel/">Alugar</a>
-      <a href="https://taylorimoveis.com/imoveis/venda/estagio-lancamento">Lançamentos</a>
-      <a href="#praia-campo">Praia &amp; Campo</a>
-      <a href="#internacional">Internacional</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#contato">Contato</a>
-      <a href="https://taylorimoveis.com/cadastre-seu-imovel" class="btn btn--gold">Anuncie seu imóvel</a>
-    </nav>
-  </div>
 
   <main>
     <!-- Hero -->
@@ -90,20 +48,21 @@
                 <option value="">Todos os tipos</option>
                 <option value="casa">Casa</option>
                 <option value="apartamento">Apartamento</option>
-                <option value="cobertura">Cobertura</option>
                 <option value="casa-de-condominio">Casa de condomínio</option>
-                <option value="terreno">Terreno</option>
               </select>
             </label>
             <label class="search__field">
-              <span>Bairro</span>
-              <select name="bairro" id="busca-bairro">
-                <option value="">Todos os bairros</option>
+              <span>Região</span>
+              <select name="regiao">
+                <option value="">Todas as regiões</option>
+                <option value="sao-paulo">São Paulo</option>
+                <option value="praia-campo">Praia &amp; Campo</option>
+                <option value="internacional">Portugal e Miami</option>
               </select>
             </label>
             <button type="submit" class="btn btn--gold search__btn"><i class="ti ti-search"></i>Buscar imóveis</button>
           </div>
-          <a href="https://taylorimoveis.com/imoveis/" class="search__adv">Busca avançada <i class="ti ti-arrow-up-right"></i></a>
+          <a href="imoveis.html" class="search__adv">Busca avançada <i class="ti ti-arrow-up-right"></i></a>
         </form>
       </div>
       <a href="#numeros" class="hero__scroll" aria-label="Rolar para baixo"><span></span></a>
@@ -135,7 +94,7 @@
         <div class="swiper" data-swiper="destaques"><div class="swiper-wrapper" id="lista-destaques"></div></div>
         <div class="slider-progress"><span data-progress="destaques"></span></div>
         <div class="section__foot">
-          <a href="https://taylorimoveis.com/imoveis/" class="link-arrow">Ver todos os imóveis <i class="ti ti-arrow-right"></i></a>
+          <a href="imoveis.html" class="link-arrow">Ver todos os imóveis <i class="ti ti-arrow-right"></i></a>
         </div>
       </div>
     </section>
@@ -173,7 +132,7 @@
             <button class="slider-nav__btn slider-nav__btn--light" data-prev="praia" aria-label="Anterior"><i class="ti ti-arrow-left"></i></button>
             <button class="slider-nav__btn slider-nav__btn--light" data-next="praia" aria-label="Próximo"><i class="ti ti-arrow-right"></i></button>
           </div>
-          <a href="https://taylorimoveis.com/imoveis-exclusivos-na-praia-ou-no-campo" class="link-arrow link-arrow--light">Ver todos os exclusivos <i class="ti ti-arrow-right"></i></a>
+          <a href="imoveis.html?regiao=praia-campo" class="link-arrow link-arrow--light">Ver todos os exclusivos <i class="ti ti-arrow-right"></i></a>
         </div>
       </div>
     </section>
@@ -198,7 +157,7 @@
             <li data-reveal><i class="ti ti-lock"></i><div><strong>Sigilo absoluto</strong><span>Discrição em cada etapa da negociação.</span></div></li>
             <li data-reveal><i class="ti ti-diamond"></i><div><strong>Curadoria</strong><span>Imóveis selecionados pelo estilo e pela localização.</span></div></li>
           </ul>
-          <a href="#contato" class="btn btn--green">Fale com um consultor</a>
+          <a href="sobre.html" class="btn btn--green">Conheça a Taylor</a>
         </div>
       </div>
     </section>
@@ -219,7 +178,7 @@
         </div>
         <div class="intl" id="lista-intl"></div>
         <div class="section__foot">
-          <a href="https://taylorimoveis.com/portugal" class="link-arrow" id="intl-link">Ver todos em Portugal <i class="ti ti-arrow-right"></i></a>
+          <a href="imoveis.html?regiao=internacional" class="link-arrow" id="intl-link">Ver todos em Portugal <i class="ti ti-arrow-right"></i></a>
         </div>
       </div>
     </section>
@@ -283,11 +242,11 @@
             <img src="./img/bairro-1.jpg" alt="Vila Nova Conceição, onde fica a sede" />
             <div class="place__info"><span class="place__tag">Sede</span><h3>São Paulo</h3><p><i class="ti ti-map-pin"></i>Av. Antônio Joaquim de Moura Andrade, 552 · Vila Nova Conceição</p></div>
           </a>
-          <a class="place" href="https://taylorimoveis.com/portugal">
+          <a class="place" href="imoveis.html?regiao=internacional">
             <img src="./img/int5.jpg" alt="Imóvel em Lisboa" />
             <div class="place__info"><span class="place__tag">Internacional</span><h3>Portugal</h3><p><i class="ti ti-map-pin"></i>Lisboa, Algarve e arredores</p></div>
           </a>
-          <a class="place" href="https://taylorimoveis.com/miami">
+          <a class="place" href="imoveis.html?regiao=internacional">
             <img src="./img/int8.jpg" alt="Imóvel em Miami" />
             <div class="place__info"><span class="place__tag">Internacional</span><h3>Miami</h3><p><i class="ti ti-map-pin"></i>Brickell e South Brickell</p></div>
           </a>
@@ -296,44 +255,6 @@
     </section>
   </main>
 
-  <!-- Rodapé -->
-  <footer class="footer">
-    <div class="container footer__grid">
-      <div class="footer__brand">
-        <img src="./img/logo-footer.png" alt="Taylor Imóveis" class="footer__crest" />
-        <p>Imóveis de alto padrão em São Paulo, Portugal e Miami.</p>
-        <div class="footer__social" id="sociais"></div>
-      </div>
-      <div>
-        <h4>Imóveis</h4>
-        <a href="https://taylorimoveis.com/imoveis/venda/">Comprar</a>
-        <a href="https://taylorimoveis.com/imoveis/aluguel/">Alugar</a>
-        <a href="https://taylorimoveis.com/imoveis/venda/estagio-lancamento">Lançamentos</a>
-        <a href="https://taylorimoveis.com/imoveis/aluguel/comercial+loja+salas-comerciais">Comercial</a>
-        <a href="https://taylorimoveis.com/cadastre-seu-imovel">Anuncie seu imóvel</a>
-      </div>
-      <div>
-        <h4>Taylor</h4>
-        <a href="#sobre">Sobre nós</a>
-        <a href="https://taylorimoveis.com/portugal">Portugal</a>
-        <a href="https://taylorimoveis.com/miami">Miami</a>
-        <a href="https://taylorimoveis.com/cliente">Central do cliente</a>
-        <a href="https://taylorimoveis.com/politica-privacidade-termos-de-uso">Privacidade e termos</a>
-      </div>
-      <div class="footer__contact">
-        <h4>Contato</h4>
-        <a data-tel href="#"><span data-text="telefone"></span></a>
-        <a data-wa href="#" target="_blank" rel="noopener">WhatsApp <span data-text="whatsapp"></span></a>
-        <a data-mail href="#"><span data-text="email"></span></a>
-        <p><span data-text="endereco"></span><br /><span data-text="bairro"></span></p>
-      </div>
-    </div>
-    <div class="container footer__bottom">
-      <span>© <span id="ano"></span> Taylor Imóveis. Todos os direitos reservados.</span>
-      <span>CRECI <span data-text="creci"></span> · CNPJ <span data-text="cnpj"></span></span>
-    </div>
-  </footer>
 
-  <a data-wa href="#" target="_blank" rel="noopener" class="wa-float" aria-label="Conversar pelo WhatsApp"><i class="ti ti-brand-whatsapp"></i></a>
 </body>
 </html>

@@ -25,6 +25,7 @@ Instalar tudo (depois de clonar): `npm install`
 ## Site Taylor Imóveis (`taylor-imoveis/`)
 - Ver localmente: `npm run dev` e abrir `http://localhost:5173/taylor-imoveis/`
 - Conteúdo (imóveis, bairros, contatos, FAQ): `taylor-imoveis/src/data.js`
-- Visual: `taylor-imoveis/src/style.css` · Animações e interações: `taylor-imoveis/src/main.js`
-- Fotos e logo: `taylor-imoveis/img/` (baixados do site atual da Taylor)
-- A busca e os cards levam às páginas do site atual (taylorimoveis.com), que continua cuidando da listagem completa.
+- Páginas: `index.html` (início), `imoveis.html` (lista com filtros), `imovel.html?id=…` (detalhe com galeria), `sobre.html`, `contato.html`, `anuncie.html`
+- Visual: `taylor-imoveis/src/style.css` · Cabeçalho, rodapé e animações comuns: `src/layout.js` · Início: `src/main.js` · Lista: `src/imoveis.js` · Detalhe: `src/imovel.js` · Sobre/Contato/Anuncie: `src/pagina.js`
+- Fotos e logo: `taylor-imoveis/img/` (baixados do site atual da Taylor); galerias em `img/galeria/`
+- Os formulários abrem o WhatsApp da Taylor com a mensagem pronta; nenhum dado é guardado.

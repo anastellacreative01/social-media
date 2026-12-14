@@ -1,5 +1,7 @@
 // Conteúdo real extraído de taylorimoveis.com (dezembro/2026).
-// Os links levam às páginas de cada imóvel no site atual.
+// Os links "url" levam às páginas de cada imóvel no site atual.
+
+import detalhes from './detalhes.json';
 
 const SITE = 'https://taylorimoveis.com';
 
@@ -109,43 +111,43 @@ export const praiaCampo = [
 
 export const internacionais = [
   {
-    img: 'int5', pais: 'Portugal', nome: 'Palacete na Av. da Liberdade', local: 'Lisboa',
-    preco: '€ 1.790.000', area: 165, dorm: 3,
+    img: 'int5', tipo: 'Apartamento', pais: 'Portugal', nome: 'Palacete na Av. da Liberdade', local: 'Lisboa',
+    preco: '€ 1.790.000', area: 165, dorm: 3, suites: 2,
     url: `${SITE}/portugal/apartamento-venda-lisboa-avenida-liberdade-t1-e-t3-de-luxo`,
   },
   {
-    img: 'int2', pais: 'Portugal', nome: 'Moradia V7', local: 'Verdizela',
-    preco: '€ 3.999.000', area: 500, dorm: 7,
+    img: 'int2', tipo: 'Casa', pais: 'Portugal', nome: 'Moradia V7', local: 'Verdizela',
+    preco: '€ 3.999.000', area: 500, dorm: 7, suites: 5,
     url: `${SITE}/portual`,
   },
   {
-    img: 'int3', pais: 'Portugal', nome: 'Moradia com vista para o lago', local: 'Quinta do Peru',
-    preco: '€ 3.980.000', area: 520, dorm: 5,
+    img: 'int3', tipo: 'Casa de condomínio', pais: 'Portugal', nome: 'Moradia com vista para o lago', local: 'Quinta do Peru',
+    preco: '€ 3.980.000', area: 520, dorm: 5, suites: 4, vagas: 6,
     url: `${SITE}/portugal/moradia-quinta-do-peru-venda-t5-520m2`,
   },
   {
-    img: 'int4', pais: 'Portugal', nome: 'Moradia no campo de golfe', local: 'Herdade da Aroeira',
-    preco: '€ 4.900.000', area: 350, dorm: 4,
+    img: 'int4', tipo: 'Casa de condomínio', pais: 'Portugal', nome: 'Moradia no campo de golfe', local: 'Herdade da Aroeira',
+    preco: '€ 4.900.000', area: 350, dorm: 4, suites: 4,
     url: `${SITE}/portugal/moradia-a-venda-herdade-aroeira-villa-les-parcs-432m2`,
   },
   {
-    img: 'int1', pais: 'Portugal', nome: 'Palmares Ocean Living & Golf', local: 'Algarve',
+    img: 'int1', tipo: 'Casa de condomínio', pais: 'Portugal', nome: 'Palmares Ocean Living & Golf', local: 'Algarve',
     preco: '€ 600.000', area: 125, dorm: null,
     url: `${SITE}/palmares-ocean-living-e-golf-algarve-portugal`,
   },
   {
-    img: 'int6', pais: 'Miami', nome: 'Mercedes-Benz Places', local: 'Brickell',
-    preco: 'US$ 1.200.000', area: 150, dorm: 3,
+    img: 'int6', tipo: 'Apartamento', pais: 'Miami', nome: 'Mercedes-Benz Places', local: 'Brickell',
+    preco: 'US$ 1.200.000', area: 150, dorm: 3, suites: 3,
     url: `${SITE}/miami/mercedes-benz-place-miami-starting-at-1200000`,
   },
   {
-    img: 'int7', pais: 'Miami', nome: '888 Brickell', local: 'Brickell',
-    preco: 'US$ 2.500.000', area: 200, dorm: 3,
+    img: 'int7', tipo: 'Apartamento', pais: 'Miami', nome: '888 Brickell', local: 'Brickell',
+    preco: 'US$ 2.500.000', area: 200, dorm: 3, suites: 3,
     url: `${SITE}/miami/888-brickell-dolce-gabbana-starting-at-2500000`,
   },
   {
-    img: 'int8', pais: 'Miami', nome: 'The St. Regis Residences', local: 'South Brickell',
-    preco: 'US$ 2.800.000', area: 300, dorm: 3,
+    img: 'int8', tipo: 'Apartamento', pais: 'Miami', nome: 'The St. Regis Residences', local: 'South Brickell',
+    preco: 'US$ 2.800.000', area: 300, dorm: 3, suites: 3,
     url: `${SITE}/miami/st-regis-miami-the-residences-starting-at-2800000`,
   },
 ];
@@ -188,4 +190,48 @@ export const faq = [
     p: 'Ainda não sei qual imóvel quero. Vocês podem ajudar?',
     r: 'Sim. Nosso trabalho começa por entender seu projeto de vida ou investimento e, a partir dele, selecionar os imóveis que fazem sentido para você.',
   },
+];
+
+/* ── Lista única de imóveis, usada pela busca e pela página de detalhes ── */
+const quartosDe = (ficha) => parseInt(ficha?.Quartos, 10) || null;
+const cambio = { 'R$': 1, '€': 6.2, 'US$': 5.6 };
+const valorNumerico = (preco) => {
+  const m = preco.match(/^(R\$|€|US\$) ([\d.]+)/);
+  return m ? parseInt(m[2].replace(/\./g, ''), 10) * cambio[m[1]] : null;
+};
+
+export const imoveis = [
+  ...destaquesSP.map((p) => ({
+    ...p,
+    regiao: 'sao-paulo',
+    regiaoNome: 'São Paulo',
+    titulo: `${p.tipo} com ${p.dorm} quartos em ${p.local}`,
+    localCompleto: `${p.local}, ${p.cidade}`,
+    finalidades: p.aluguel ? ['venda', 'aluguel'] : ['venda'],
+  })),
+  ...praiaCampo.map((p) => ({
+    ...p,
+    regiao: 'praia-campo',
+    regiaoNome: p.categoria === 'Praia' ? 'Praia' : 'Campo',
+    tag: p.categoria,
+    titulo: p.nome,
+    localCompleto: p.local,
+    dorm: quartosDe(detalhes[p.img]?.ficha),
+    finalidades: ['venda'],
+  })),
+  ...internacionais.map((p) => ({
+    ...p,
+    regiao: 'internacional',
+    regiaoNome: p.pais,
+    tag: p.pais,
+    titulo: p.nome,
+    localCompleto: `${p.local}, ${p.pais === 'Miami' ? 'Miami, EUA' : 'Portugal'}`,
+    finalidades: ['venda'],
+  })),
+].map((p) => ({ ...p, id: p.img, valor: valorNumerico(p.preco), ...detalhes[p.img] }));
+
+export const regioes = [
+  { id: 'sao-paulo', nome: 'São Paulo' },
+  { id: 'praia-campo', nome: 'Praia & Campo' },
+  { id: 'internacional', nome: 'Portugal e Miami' },
 ];

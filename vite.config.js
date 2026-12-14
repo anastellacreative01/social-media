@@ -11,6 +11,11 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         taylor: resolve(import.meta.dirname, 'taylor-imoveis/index.html'),
+        taylor_imoveis: resolve(import.meta.dirname, 'taylor-imoveis/imoveis.html'),
+        taylor_imovel: resolve(import.meta.dirname, 'taylor-imoveis/imovel.html'),
+        taylor_sobre: resolve(import.meta.dirname, 'taylor-imoveis/sobre.html'),
+        taylor_contato: resolve(import.meta.dirname, 'taylor-imoveis/contato.html'),
+        taylor_anuncie: resolve(import.meta.dirname, 'taylor-imoveis/anuncie.html'),
       },
     },
   },

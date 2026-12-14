@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imóveis à venda e para alugar · Taylor Imóveis</title>
+  <meta name="description" content="Casas e apartamentos de alto padrão em São Paulo, na praia, no campo, em Portugal e em Miami." />
+  <meta name="theme-color" content="#072C21" />
+  <link rel="icon" type="image/png" href="./img/logo-footer.png" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <script type="module" src="./src/imoveis.js"></script>
+</head>
+<body>
+  <main>
+    <section class="page-hero page-hero--compact">
+      <div class="page-hero__content container">
+        <nav class="breadcrumb" data-intro aria-label="Você está em"><a href="index.html">Início</a><i class="ti ti-chevron-right"></i><span>Imóveis</span></nav>
+        <h1 class="page-hero__title" id="titulo-busca">Imóveis de alto padrão</h1>
+        <p class="page-hero__lead" data-intro>Uma seleção de casas e apartamentos em São Paulo, na praia, no campo, em Portugal e em Miami.</p>
+      </div>
+    </section>
+
+    <section class="listing">
+      <div class="container">
+        <div class="listing-bar">
+          <form class="listing-bar__inner" id="filtros" autocomplete="off">
+            <div class="seg" role="group" aria-label="Finalidade">
+              <button type="button" data-fin="">Todos</button>
+              <button type="button" data-fin="venda">Comprar</button>
+              <button type="button" data-fin="aluguel">Alugar</button>
+            </div>
+            <label class="select"><span>Região</span>
+              <select name="regiao">
+                <option value="">Todas</option>
+                <option value="sao-paulo">São Paulo</option>
+                <option value="praia-campo">Praia &amp; Campo</option>
+                <option value="internacional">Portugal e Miami</option>
+              </select>
+            </label>
+            <label class="select"><span>Tipo</span>
+              <select name="tipo">
+                <option value="">Todos</option>
+                <option value="casa">Casa</option>
+                <option value="casa-de-condominio">Casa de condomínio</option>
+                <option value="apartamento">Apartamento</option>
+              </select>
+            </label>
+            <label class="select"><span>Quartos</span>
+              <select name="quartos">
+                <option value="">Qualquer</option>
+                <option value="3">3 ou mais</option>
+                <option value="4">4 ou mais</option>
+                <option value="5">5 ou mais</option>
+              </select>
+            </label>
+            <label class="select"><span>Ordenar por</span>
+              <select name="ordem">
+                <option value="">Destaques</option>
+                <option value="menor">Menor preço</option>
+                <option value="maior">Maior preço</option>
+                <option value="area">Maior área</option>
+              </select>
+            </label>
+            <button type="button" class="listing-bar__clear" id="limpar"><i class="ti ti-x"></i>Limpar</button>
+          </form>
+        </div>
+
+        <div class="listing-head">
+          <div>
+            <h2 id="contagem">Imóveis</h2>
+            <p id="contagem-sub"></p>
+          </div>
+          <div class="chips" id="chips"></div>
+        </div>
+        <div class="grid-imoveis" id="resultados"></div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="band" data-reveal>
+          <div>
+            <h2>Não encontrou o que procura?</h2>
+            <p>Conte para um consultor o imóvel que você imagina. Selecionamos as opções para você.</p>
+          </div>
+          <div class="band__actions">
+            <a data-wa href="#" target="_blank" rel="noopener" class="btn btn--gold"><i class="ti ti-brand-whatsapp"></i>Falar com um consultor</a>
+            <a href="anuncie.html" class="btn btn--outline">Anunciar meu imóvel</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

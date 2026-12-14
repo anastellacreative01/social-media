@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anuncie seu imóvel · Taylor Imóveis</title>
+  <meta name="description" content="Venda ou alugue seu imóvel de alto padrão com a Taylor Imóveis, com atendimento sob medida e sigilo absoluto." />
+  <meta name="theme-color" content="#072C21" />
+  <link rel="icon" type="image/png" href="./img/logo-footer.png" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <script type="module" src="./src/pagina.js"></script>
+</head>
+<body data-ativo="">
+  <main>
+    <section class="page-hero">
+      <div class="page-hero__media"><img src="./img/p3.jpg" alt="Casa em Alto de Pinheiros" class="page-hero__img" /></div>
+      <div class="page-hero__content container">
+        <nav class="breadcrumb" data-intro aria-label="Você está em"><a href="index.html">Início</a><i class="ti ti-chevron-right"></i><span>Anuncie seu imóvel</span></nav>
+        <h1 class="page-hero__title">Seu imóvel nas mãos de quem entende de <em>alto padrão</em></h1>
+        <p class="page-hero__lead" data-intro>Venda ou alugue com uma imobiliária que há mais de 30 anos conecta imóveis exclusivos a clientes do Brasil e do exterior.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__line"></span>Por que a Taylor</p>
+            <h2 class="section__title" data-split>O que você ganha ao anunciar com a gente</h2>
+          </div>
+        </div>
+        <div class="benefits" data-stagger>
+          <article class="value"><i class="ti ti-users"></i><h3>Clientes qualificados</h3><p>Seu imóvel é apresentado a compradores e locatários brasileiros e estrangeiros que buscam alto padrão.</p></article>
+          <article class="value"><i class="ti ti-shield-lock"></i><h3>Discrição total</h3><p>Negociações conduzidas com sigilo absoluto, do primeiro contato à assinatura.</p></article>
+          <article class="value"><i class="ti ti-language"></i><h3>Atendimento multilíngue</h3><p>Consultores preparados para negociar com clientes de outros países.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--sand">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__line"></span>Como funciona</p>
+            <h2 class="section__title" data-split>Do primeiro contato ao negócio fechado</h2>
+          </div>
+        </div>
+        <div class="steps" data-stagger>
+          <article class="step"><h3>Conversa inicial</h3><p>Você nos conta sobre o imóvel e seus objetivos de venda ou locação.</p></article>
+          <article class="step"><h3>Avaliação</h3><p>Um consultor visita o imóvel e orienta sobre valor e posicionamento.</p></article>
+          <article class="step"><h3>Apresentação</h3><p>Preparamos o anúncio e apresentamos o imóvel aos clientes certos.</p></article>
+          <article class="step"><h3>Negociação</h3><p>Acompanhamos propostas, visitas e documentação até o fechamento.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="formulario">
+      <div class="container split">
+        <div class="split__text">
+          <p class="eyebrow"><span class="eyebrow__line"></span>Cadastre seu imóvel</p>
+          <h2 class="section__title" data-split>Conte sobre o seu imóvel</h2>
+          <p class="section__lead" data-reveal>Preencha os dados abaixo. Um consultor entra em contato para os próximos passos.</p>
+          <ul class="checklist">
+            <li data-reveal><i class="ti ti-circle-check"></i>Avaliação sem compromisso</li>
+            <li data-reveal><i class="ti ti-circle-check"></i>Casas, apartamentos e coberturas de alto padrão</li>
+            <li data-reveal><i class="ti ti-circle-check"></i>Imóveis em São Paulo, na praia e no campo</li>
+          </ul>
+        </div>
+        <form class="form-card" data-whatsapp="Olá! Quero anunciar meu imóvel com a Taylor." data-reveal>
+          <h2>Dados do imóvel</h2>
+          <p>Enviamos as informações pelo WhatsApp. Nenhum dado fica guardado no site.</p>
+          <div class="form-grid">
+            <label class="field"><span>Nome</span><input name="nome" data-label="Nome" required autocomplete="name" placeholder="Seu nome completo" /></label>
+            <label class="field"><span>Telefone</span><input name="telefone" data-label="Telefone" type="tel" required autocomplete="tel" placeholder="(11) 90000-0000" /></label>
+            <label class="field"><span>Quero</span>
+              <select name="finalidade" data-label="Finalidade"><option>Vender</option><option>Alugar</option><option>Vender ou alugar</option></select>
+            </label>
+            <label class="field"><span>Tipo de imóvel</span>
+              <select name="tipo" data-label="Tipo"><option>Casa</option><option>Apartamento</option><option>Cobertura</option><option>Casa de condomínio</option><option>Terreno</option><option>Comercial</option></select>
+            </label>
+            <label class="field"><span>Bairro e cidade</span><input name="local" data-label="Localização" placeholder="Ex.: Jardim Europa, São Paulo" /></label>
+            <label class="field"><span>Área aproximada</span><input name="area" data-label="Área" placeholder="Ex.: 350 m²" /></label>
+            <label class="field full"><span>Detalhes</span><textarea name="detalhes" data-label="Detalhes" placeholder="Quartos, suítes, vagas, diferenciais, valor pretendido..."></textarea></label>
+          </div>
+          <button type="submit" class="btn btn--green"><i class="ti ti-brand-whatsapp"></i>Enviar dados do imóvel</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
