@@ -4,7 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
-import { contato, sociais } from './data.js';
+import { contato, sociais, bairrosPorRegiao } from './data.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 export { gsap, ScrollTrigger, SplitText };
@@ -98,6 +98,16 @@ function footerHTML() {
     </div>
   </footer>
   <a data-wa href="#" target="_blank" rel="noopener" class="wa-float" aria-label="Conversar pelo WhatsApp"><i class="ti ti-brand-whatsapp"></i></a>`;
+}
+
+/* Preenche um <select> de bairros, agrupado por região (ou só da região escolhida) */
+export function preencherBairros(select, regiao = '', valor = select.value) {
+  const primeira = select.options[0].outerHTML;
+  const grupos = bairrosPorRegiao.filter((g) => !regiao || g.id === regiao);
+  select.innerHTML = primeira + grupos
+    .map((g) => `<optgroup label="${g.nome}">${g.bairros.map((b) => `<option value="${b}">${b}</option>`).join('')}</optgroup>`)
+    .join('');
+  select.value = grupos.some((g) => g.bairros.includes(valor)) ? valor : '';
 }
 
 export function fillContacts(root = document) {

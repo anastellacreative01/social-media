@@ -1,6 +1,6 @@
 // Página de busca de imóveis
-import { imoveis, regioes } from './data.js';
-import { gsap, ScrollTrigger, $, $$, initLayout, cardImovel, revealOnScroll, pageIntro, reduced, fillContacts } from './layout.js';
+import { imoveis, regioes, porReferencia, bairros } from './data.js';
+import { gsap, ScrollTrigger, $, $$, initLayout, cardImovel, revealOnScroll, pageIntro, reduced, fillContacts, preencherBairros, waLink } from './layout.js';
 
 const params = new URLSearchParams(location.search);
 const estado = {
@@ -10,18 +10,32 @@ const estado = {
   quartos: params.get('quartos') || '',
   ordem: params.get('ordem') || '',
   bairro: params.get('bairro') || '',
+  ref: (params.get('ref') || '').replace(/\D/g, ''),
 };
+
+// Código de referência de um imóvel da seleção: vai direto para a página dele
+const achado = estado.ref && porReferencia(estado.ref);
+if (achado) location.replace(`imovel.html?id=${achado.id}`);
 const slug = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, '-');
 const form = $('#filtros');
 
+// "Jardins" e "Alto da Boa Vista" agrupam vários bairros (ver bairros em data.js)
+function noBairro(p, nome) {
+  const grupo = bairros.find((b) => b.nome === nome);
+  const alvos = grupo ? grupo.slug.split('+') : [slug(nome)];
+  const local = slug(p.localCompleto);
+  return alvos.some((a) => local.includes(a));
+}
+
 function filtrar() {
+  if (estado.ref) return imoveis.filter((p) => p.ref === estado.ref);
   let lista = imoveis.filter(
     (p) =>
       (!estado.fin || p.finalidades.includes(estado.fin)) &&
       (!estado.regiao || p.regiao === estado.regiao) &&
       (!estado.tipo || slug(p.tipo) === estado.tipo) &&
       (!estado.quartos || (p.dorm || 0) >= +estado.quartos) &&
-      (!estado.bairro || slug(p.localCompleto).includes(slug(estado.bairro))),
+      (!estado.bairro || noBairro(p, estado.bairro)),
   );
   // Imóveis "Consulte" ficam sempre no fim
   const comValor = (dir) => (a, b) => {
@@ -37,6 +51,7 @@ function filtrar() {
 
 function tituloDaBusca() {
   const fin = { venda: 'à venda', aluguel: 'para alugar' }[estado.fin] || '';
+  if (estado.ref) return `Referência <em>${estado.ref}</em>`;
   if (estado.bairro) return `Imóveis ${fin || 'em destaque'} em <em>${estado.bairro}</em>`;
   const reg = { 'sao-paulo': 'em <em>São Paulo</em>', 'praia-campo': 'na <em>praia e no campo</em>', internacional: 'em <em>Portugal e Miami</em>' }[estado.regiao];
   if (reg) return [`Imóveis`, fin, reg].filter(Boolean).join(' ');
@@ -44,6 +59,18 @@ function tituloDaBusca() {
 }
 
 function vazio() {
+  if (estado.ref) {
+    return `
+    <div class="empty">
+      <i class="ti ti-hash"></i>
+      <h3>A referência ${estado.ref} não está nesta seleção</h3>
+      <p>O imóvel pode fazer parte do acervo completo da Taylor. Um consultor localiza para você em instantes.</p>
+      <div class="empty__actions">
+        <a href="${waLink(`Olá! Gostaria de informações sobre o imóvel de referência ${estado.ref}.`)}" target="_blank" rel="noopener" class="btn btn--green"><i class="ti ti-brand-whatsapp"></i>Perguntar ao consultor</a>
+        <button type="button" class="btn btn--ghost" data-limpar>Ver todos os imóveis</button>
+      </div>
+    </div>`;
+  }
   const fin = estado.fin === 'aluguel' ? 'aluguel' : 'venda';
   const busca = estado.bairro ? `/sao-paulo/bairro-${slug(estado.bairro)}` : '';
   return `
@@ -67,10 +94,11 @@ function render(animar = true) {
     $('#contagem').textContent = lista.length === 1 ? '1 imóvel encontrado' : `${lista.length} imóveis encontrados`;
     const reg = regioes.find((r) => r.id === estado.regiao);
     $('#contagem-sub').textContent = reg ? `Região: ${reg.nome}` : 'Todas as regiões';
-    $('#chips').innerHTML = estado.bairro
-      ? `<span class="chip">Bairro: ${estado.bairro}<button type="button" aria-label="Remover bairro" id="tira-bairro"><i class="ti ti-x"></i></button></span>`
+    $('#chips').innerHTML = estado.ref
+      ? `<span class="chip">Ref. ${estado.ref}<button type="button" aria-label="Remover referência" id="tira-ref"><i class="ti ti-x"></i></button></span>`
       : '';
-    $('#tira-bairro')?.addEventListener('click', () => atualizar({ bairro: '' }));
+    $('#tira-ref')?.addEventListener('click', () => atualizar({ ref: '' }));
+    $('[data-limpar]', grid)?.addEventListener('click', limpar);
     if (!reduced) gsap.from(grid.children, { autoAlpha: 0, y: 50, duration: 0.9, stagger: 0.07, ease: 'power3.out', clearProps: 'opacity,visibility,transform' });
     ScrollTrigger.refresh();
   };
@@ -83,7 +111,12 @@ function render(animar = true) {
 
 function sincronizarCampos() {
   $$('.seg button', form).forEach((b) => b.classList.toggle('is-active', b.dataset.fin === estado.fin));
-  ['regiao', 'tipo', 'quartos', 'ordem'].forEach((k) => (form[k].value = estado[k]));
+  preencherBairros(form.bairro, estado.regiao, estado.bairro);
+  // bairro vindo de um card (ex.: "Jardins") que não está na lista: mostra como opção
+  if (estado.bairro && form.bairro.value !== estado.bairro) {
+    form.bairro.insertAdjacentHTML('beforeend', `<option value="${estado.bairro}">${estado.bairro}</option>`);
+  }
+  ['regiao', 'tipo', 'quartos', 'ordem', 'bairro', 'ref'].forEach((k) => (form[k].value = estado[k]));
 }
 
 function atualizar(mudancas) {
@@ -94,9 +127,26 @@ function atualizar(mudancas) {
   render();
 }
 
-$$('.seg button', form).forEach((b) => b.addEventListener('click', () => atualizar({ fin: b.dataset.fin })));
-['regiao', 'tipo', 'quartos', 'ordem'].forEach((k) => form[k].addEventListener('change', () => atualizar({ [k]: form[k].value })));
-$('#limpar').addEventListener('click', () => atualizar({ fin: '', regiao: '', tipo: '', quartos: '', ordem: '', bairro: '' }));
+function limpar() {
+  atualizar({ fin: '', regiao: '', tipo: '', quartos: '', ordem: '', bairro: '', ref: '' });
+}
+
+$$('.seg button', form).forEach((b) => b.addEventListener('click', () => atualizar({ fin: b.dataset.fin, ref: '' })));
+['tipo', 'quartos', 'ordem', 'bairro'].forEach((k) => form[k].addEventListener('change', () => atualizar({ [k]: form[k].value, ref: '' })));
+form.regiao.addEventListener('change', () => {
+  const regiao = form.regiao.value;
+  preencherBairros(form.bairro, regiao, estado.bairro);
+  atualizar({ regiao, bairro: form.bairro.value, ref: '' });
+});
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const codigo = form.ref.value.replace(/\D/g, '');
+  if (!codigo) return form.ref.focus();
+  const p = porReferencia(codigo);
+  if (p) location.href = `imovel.html?id=${p.id}`;
+  else atualizar({ ref: codigo });
+});
+$('#limpar').addEventListener('click', limpar);
 
 const ativo = { venda: 'comprar', aluguel: 'alugar' }[estado.fin] || { 'praia-campo': 'praia', internacional: 'intl' }[estado.regiao] || '';
 sincronizarCampos();

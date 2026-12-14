@@ -1,8 +1,8 @@
 // Página inicial
 import Swiper from 'swiper';
 import { Navigation } from 'swiper/modules';
-import { bairros, faq, imoveis } from './data.js';
-import { gsap, ScrollTrigger, SplitText, $, $$, img, reduced, waLink, initLayout, cardImovel, revealOnScroll } from './layout.js';
+import { bairros, faq, imoveis, porReferencia } from './data.js';
+import { gsap, ScrollTrigger, SplitText, $, $$, img, reduced, waLink, initLayout, cardImovel, revealOnScroll, preencherBairros } from './layout.js';
 
 const destaques = imoveis.filter((p) => p.regiao === 'sao-paulo');
 const exclusivos = imoveis.filter((p) => p.regiao === 'praia-campo');
@@ -180,11 +180,51 @@ function initSearch() {
   );
   movePill(tabs[0]);
   window.addEventListener('resize', () => movePill($('.search__tab.is-active', form)));
+  // Bairros acompanham a região escolhida
+  preencherBairros(form.bairro);
+  form.regiao.addEventListener('change', () => preencherBairros(form.bairro, form.regiao.value));
+  form.bairro.addEventListener('change', () => {
+    const grupo = form.bairro.selectedOptions[0]?.parentElement;
+    if (grupo?.tagName === 'OPTGROUP' && !form.regiao.value) {
+      const valor = form.bairro.value;
+      form.regiao.value = { 'São Paulo': 'sao-paulo', 'Praia & Campo': 'praia-campo', 'Portugal e Miami': 'internacional' }[grupo.label];
+      preencherBairros(form.bairro, form.regiao.value, valor);
+    }
+  });
+
+  // Alterna entre busca por filtros e por código de referência
+  const modo = $('#modo-ref');
+  const campos = $('.search__fields', form);
+  const ref = $('.search__ref', form);
+  const msg = $('.search__msg', form);
+  let porRef = false;
+  modo.addEventListener('click', () => {
+    porRef = !porRef;
+    form.classList.toggle('is-ref', porRef);
+    campos.hidden = porRef;
+    ref.hidden = !porRef;
+    msg.textContent = '';
+    $('span', modo).textContent = porRef ? 'Buscar por filtros' : 'Buscar por referência';
+    $('i', modo).className = porRef ? 'ti ti-adjustments-horizontal' : 'ti ti-hash';
+    if (porRef) form.ref.focus();
+    if (!reduced) gsap.from(porRef ? ref : campos, { autoAlpha: 0, y: 12, duration: 0.5, ease: 'power3.out' });
+  });
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (porRef) {
+      const codigo = form.ref.value.trim();
+      if (!codigo.replace(/\D/g, '')) {
+        msg.textContent = 'Digite o código de referência do imóvel.';
+        form.ref.focus();
+        return;
+      }
+      const achado = porReferencia(codigo);
+      window.location.href = achado ? `imovel.html?id=${achado.id}` : `imoveis.html?ref=${encodeURIComponent(codigo.replace(/\D/g, ''))}`;
+      return;
+    }
     const params = new URLSearchParams({ fin });
-    if (form.tipo.value) params.set('tipo', form.tipo.value);
-    if (form.regiao.value) params.set('regiao', form.regiao.value);
+    ['tipo', 'quartos', 'regiao', 'bairro'].forEach((k) => form[k].value && params.set(k, form[k].value));
     window.location.href = `imoveis.html?${params}`;
   });
 }

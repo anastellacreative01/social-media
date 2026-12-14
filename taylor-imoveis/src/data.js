@@ -228,7 +228,20 @@ export const imoveis = [
     localCompleto: `${p.local}, ${p.pais === 'Miami' ? 'Miami, EUA' : 'Portugal'}`,
     finalidades: ['venda'],
   })),
-].map((p) => ({ ...p, id: p.img, valor: valorNumerico(p.preco), ...detalhes[p.img] }));
+].map((p) => ({ ...p, id: p.img, valor: valorNumerico(p.preco), ...detalhes[p.img], ref: detalhes[p.img]?.ficha?.Referência || '' }));
+
+/* Bairros e cidades com imóveis, agrupados por região (usados nas buscas) */
+export const bairrosPorRegiao = ['sao-paulo', 'praia-campo', 'internacional'].map((id) => ({
+  id,
+  nome: { 'sao-paulo': 'São Paulo', 'praia-campo': 'Praia & Campo', internacional: 'Portugal e Miami' }[id],
+  bairros: [...new Set(imoveis.filter((p) => p.regiao === id).map((p) => p.local))].sort((a, b) => a.localeCompare(b, 'pt-BR')),
+}));
+
+/* Busca pelo código de referência (aceita "Ref. 36659", "36659" etc.) */
+export const porReferencia = (codigo) => {
+  const n = String(codigo).replace(/\D/g, '');
+  return n ? imoveis.find((p) => p.ref === n) : undefined;
+};
 
 export const regioes = [
   { id: 'sao-paulo', nome: 'São Paulo' },
