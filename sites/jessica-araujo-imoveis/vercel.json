@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    { "source": "/imovel/:slug/:codigo", "destination": "/?imovel=:codigo", "permanent": true },
+    { "source": "/(venda|aluguel)/:path*", "destination": "/#imoveis", "permanent": true },
+    { "source": "/sobre", "destination": "/#sobre", "permanent": true },
+    { "source": "/(contato|ouvidoria|trabalhe-conosco|documentos|lista-associados)", "destination": "/#contato", "permanent": true },
+    { "source": "/anuncie-seu-imovel", "destination": "/#anuncie", "permanent": true },
+    { "source": "/politica-privacidade", "destination": "/politica-privacidade.html", "permanent": true }
+  ]
+}

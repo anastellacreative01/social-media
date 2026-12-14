@@ -1,0 +1,14 @@
+# Netlify / Cloudflare Pages
+/imovel/:slug/:codigo      /?imovel=:codigo        301
+/venda/*                   /#imoveis               301
+/venda                     /#imoveis               301
+/aluguel/*                 /#imoveis               301
+/aluguel                   /#imoveis               301
+/sobre                     /#sobre                 301
+/contato                   /#contato               301
+/ouvidoria                 /#contato               301
+/trabalhe-conosco          /#contato               301
+/documentos                /#contato               301
+/lista-associados          /#contato               301
+/anuncie-seu-imovel        /#anuncie               301
+/politica-privacidade      /politica-privacidade.html 301
