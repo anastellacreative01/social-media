@@ -315,10 +315,13 @@ function initAnchors(lenis) {
 function intro() {
   const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
   const title = new SplitText('.hero__title', { type: 'lines', linesClass: 'split-line', mask: 'lines' });
-  tl.to('.loader__crest', { autoAlpha: 1, y: 0, duration: 1, startAt: { y: 20 } })
-    .to('.loader__line', { scaleX: 1, duration: 0.9, ease: 'power3.inOut' }, '-=0.5')
-    .to('.loader__word', { autoAlpha: 1, letterSpacing: '0.35em', duration: 0.9 }, '-=0.6')
-    .to('.loader', { yPercent: -100, duration: 1.1, ease: 'power4.inOut', delay: 0.2 })
+  tl.to('.loader__gold', { clipPath: 'inset(0% 0 0 0)', duration: 1.3, ease: 'power3.inOut' })
+    .from('.loader__logo', { scale: 0.92, duration: 1.8, ease: 'power3.out' }, 0)
+    .to('.loader__line', { scaleX: 1, duration: 1, ease: 'power3.inOut' }, 0.5)
+    .to('.loader__white', { clipPath: 'inset(0 0% 0 0)', duration: 1, ease: 'power2.inOut' }, '+=0.15')
+    .to('.loader__gold', { autoAlpha: 0, duration: 0.6 }, '-=0.4')
+    .to('.loader__inner', { y: -30, autoAlpha: 0, duration: 0.7, ease: 'power3.in' }, '+=0.35')
+    .to('.loader', { yPercent: -100, duration: 1.1, ease: 'power4.inOut' }, '-=0.3')
     .add(() => document.body.classList.remove('is-loading'))
     .from('.hero__img', { scale: 1.25, duration: 2.4, ease: 'power3.out' }, '-=0.9')
     .from(['.topbar', '.nav'], { y: -30, autoAlpha: 0, duration: 1, stagger: 0.1 }, '-=2')
