@@ -275,6 +275,16 @@ footer a:hover{color:#fff}
 .det .btn{width:100%}
 .det .obs{font-size:13px;color:var(--tinta3)}
 .det-acoes{display:grid;gap:10px}
+.chamar{border:1px solid var(--linha);border-radius:14px;padding:16px;display:grid;gap:10px;background:var(--creme)}
+.chamar[hidden]{display:none}
+.chamar>strong{font-family:var(--serif);font-size:18px;color:var(--vinho-esc);font-weight:600}
+.chamar-campos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chamar input{height:44px;border:1.5px solid var(--linha);border-radius:10px;padding:0 12px;background:#fff;font-size:15px;width:100%}
+.chamar input:focus{border-color:var(--vinho);outline:none}
+.chamar .btn{width:100%;padding:12px 18px}
+.chamar-status{font-size:13.5px;color:var(--tinta2);min-height:1em}
+.chamar-status.ok{color:#1F7A4D;font-weight:700}.chamar-status.erro{color:var(--vinho)}
+.isca{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
 .compartilhar{background:none;border:0;color:var(--vinho);font-weight:700;cursor:pointer;text-decoration:underline;font-size:14px;padding:4px}
 
 
@@ -553,6 +563,7 @@ footer a:hover{color:#fff}
           <div class="campo"><label for="aFinal">Finalidade</label><select id="aFinal" name="finalidade"><option>Vender</option><option>Alugar</option><option>Vender ou alugar</option></select></div>
           <div class="campo"><label for="aTipo">Tipo</label><select id="aTipo" name="tipo"><option>Apartamento</option><option>Flat</option><option>Cobertura</option><option>Casa</option><option>Terreno</option><option>Comercial</option></select></div>
           <div class="campo full"><label for="aBairro">Bairro / cidade</label><input id="aBairro" name="bairro" placeholder="Ex.: Bessa, João Pessoa"></div>
+          <input name="site" class="isca" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="campo full"><label for="aMsg">Detalhes (opcional)</label><textarea id="aMsg" name="msg" placeholder="Quartos, área, valor pretendido…"></textarea></div>
         </div>
         <button class="btn btn-vinho" type="submit"><svg><use href="#i-wpp"/></svg>Enviar pelo WhatsApp</button>
@@ -646,6 +657,16 @@ footer a:hover{color:#fff}
       <a class="btn btn-linha" id="mVisita" href="#" target="_blank" rel="noopener">Agendar uma visita</a>
         <button class="compartilhar" id="mShare" type="button">Compartilhar este imóvel</button>
       </div>
+      <form class="chamar" id="mChamar" hidden novalidate>
+        <strong>Prefere que a Jéssicca te ligue?</strong>
+        <div class="chamar-campos">
+          <input name="nome" aria-label="Seu nome" placeholder="Seu nome" required autocomplete="name">
+          <input name="telefone" aria-label="Seu telefone com DDD" placeholder="Telefone com DDD" type="tel" inputmode="tel" required autocomplete="tel">
+          <input name="site" class="isca" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </div>
+        <button class="btn btn-linha" type="submit">Quero receber uma ligação</button>
+        <p class="chamar-status" role="status" aria-live="polite"></p>
+      </form>
       <div class="desc" id="mDesc"></div>
       <p class="obs" id="mObs"></p>
     </div>
@@ -689,7 +710,7 @@ footer a:hover{color:#fff}
   window.addEventListener('scroll', aoRolar, { passive: true }); aoRolar();
 
   // Dados
-  const IM = (window.IMOVEIS || []).map(i => {
+  const preparar = lista => (lista || []).map(i => {
     const partes = i.titulo.split('|').map(s => s.trim()).filter(Boolean);
     const nome = partes[0];
     const bl = i.bairro.toLowerCase();
@@ -697,24 +718,27 @@ footer a:hover{color:#fff}
     const area = parseFloat(String(i.area).replace('.', '').replace(',', '.')) || 0;
     return Object.assign({}, i, { nome, tags, areaNum: area });
   });
+  let IM = preparar(window.IMOVEIS);
+  let apiDisponivel = false;
 
   const fmtArea = a => a ? a.toLocaleString('pt-BR', {maximumFractionDigits: 2}) + ' m²' : '—';
   const fmtPreco = i => i.preco ? i.valor.replace(/,00$/, '') : 'Sob consulta';
 
   // Selects
-  const uniq = arr => [...new Set(arr)].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-  uniq(IM.map(i => i.tipo)).forEach(t => $('#fTipo').insertAdjacentHTML('beforeend', `<option>${esc(t)}</option>`));
-  const bairros = uniq(IM.map(i => i.bairro));
-  bairros.forEach(b => $('#fBairro').insertAdjacentHTML('beforeend', `<option>${esc(b)}</option>`));
-  $('#nImoveis').textContent = IM.length;
-  $('#nBairros').textContent = bairros.length;
-
-  // Bairros (os 6 com mais imóveis)
-  const contagem = {}; IM.forEach(i => contagem[i.bairro] = (contagem[i.bairro] || 0) + 1);
-  const cidadeDe = {}; IM.forEach(i => cidadeDe[i.bairro] = i.cidade);
-  Object.entries(contagem).sort((a, b) => b[1] - a[1]).slice(0, 6).forEach(([b, n]) => {
-    $('#listaBairros').insertAdjacentHTML('beforeend', `<button class="bairro" data-bairro="${esc(b)}"><strong>${esc(b)}</strong><span>${esc(cidadeDe[b])} · ${n} ${n > 1 ? 'imóveis' : 'imóvel'}</span></button>`);
-  });
+  const uniq = arr => [...new Set(arr.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  function montarIndices(){
+    const opcoes = (sel, lista) => { const el = $(sel), atual = el.value; el.length = 1; lista.forEach(v => el.insertAdjacentHTML('beforeend', `<option>${esc(v)}</option>`)); el.value = lista.includes(atual) ? atual : ''; };
+    opcoes('#fTipo', uniq(IM.map(i => i.tipo)));
+    const bairros = uniq(IM.map(i => i.bairro));
+    opcoes('#fBairro', bairros);
+    $('#nImoveis').textContent = IM.length;
+    $('#nBairros').textContent = bairros.length;
+    // Bairros (os 6 com mais imóveis)
+    const contagem = {}; IM.forEach(i => contagem[i.bairro] = (contagem[i.bairro] || 0) + 1);
+    const cidadeDe = {}; IM.forEach(i => cidadeDe[i.bairro] = i.cidade);
+    $('#listaBairros').innerHTML = Object.entries(contagem).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([b, n]) =>
+      `<button class="bairro${b === F.bairro ? ' ativo' : ''}" data-bairro="${esc(b)}"><strong>${esc(b)}</strong><span>${esc(cidadeDe[b])} · ${n} ${n > 1 ? 'imóveis' : 'imóvel'}</span></button>`).join('');
+  }
 
   // Estado de filtros
   const F = { finalidade: '', tipo: '', bairro: '', quartos: '', valor: '' };
@@ -722,6 +746,7 @@ footer a:hover{color:#fff}
   let limite = POR_PAGINA;
   const jaVistos = new Set();
   const reset = () => { limite = POR_PAGINA; jaVistos.clear(); };
+  montarIndices();
 
   function lerForm(){
     F.finalidade = $('#fFinalidade').value; F.tipo = $('#fTipo').value; F.bairro = $('#fBairro').value;
@@ -850,19 +875,63 @@ footer a:hover{color:#fff}
     $('#mSpecs').innerHTML = s.map(([k, v]) => `<div><small>${k}</small><strong>${esc(v)}</strong></div>`).join('');
     $('#mWpp').href = linkWpp(`Olá, Jéssicca! Tenho interesse no imóvel Cód. ${atual.codigo} — ${atual.nome} (${atual.bairro}). Pode me passar mais informações?`);
     $('#mVisita').href = linkWpp(`Olá, Jéssicca! Gostaria de agendar uma visita ao imóvel Cód. ${atual.codigo} — ${atual.nome} (${atual.bairro}).`);
-    $('#mDesc').innerHTML = atual.descricao ? '<strong>Descrição do imóvel</strong>\n' + esc(atual.descricao).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/^#+\s*(.+)$/gm, '<strong>$1</strong>') : '';
+    preencherDescricao();
     $('#mDesc').scrollTop = 0; document.querySelector('.modal-box').scrollTop = 0; document.querySelector('.det').scrollTop = 0;
     $('#mObs').textContent = 'Valores e disponibilidade sujeitos a confirmação. Endereço completo informado no atendimento.';
-    $('#mMinis').innerHTML = atual.fotos.map((f, k) => `<button aria-label="Ver foto ${k + 1}"><img src="${esc(f)}" alt="" loading="lazy"></button>`).join('');
-    document.querySelectorAll('#mMinis button').forEach((b, k) => b.onclick = () => mostrarFoto(k));
-    const temVarias = atual.fotos.length > 1;
-    $('#mAnt').style.display = $('#mProx').style.display = temVarias ? '' : 'none';
+    preencherGaleria();
     mostrarFoto(0);
+    const fc = $('#mChamar'); fc.hidden = !apiDisponivel; fc.reset(); fc.dataset.t0 = Date.now();
+    fc.querySelector('.chamar-status').textContent = ''; fc.querySelector('.chamar-status').className = 'chamar-status';
+    carregarDetalhe(atual);
     modal.classList.add('aberto'); document.body.style.overflow = 'hidden';
     document.title = `${atual.nome} — ${atual.bairro} | Jéssicca Araújo Imóveis`;
     if (location.protocol !== 'file:') history.replaceState(null, '', location.pathname + '?imovel=' + atual.codigo);
     $('#mFechar').focus();
   }
+  function preencherDescricao(){
+    $('#mDesc').innerHTML = atual.descricao ? '<strong>Descrição do imóvel</strong>\n' + esc(atual.descricao).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/^#+\s*(.+)$/gm, '<strong>$1</strong>') : '';
+  }
+  function preencherGaleria(){
+    $('#mMinis').innerHTML = atual.fotos.map((f, k) => `<button aria-label="Ver foto ${k + 1}"><img src="${esc(f)}" alt="" loading="lazy"></button>`).join('');
+    document.querySelectorAll('#mMinis button').forEach((b, k) => b.onclick = () => mostrarFoto(k));
+    $('#mAnt').style.display = $('#mProx').style.display = atual.fotos.length > 1 ? '' : 'none';
+  }
+  // Descrição completa e todas as fotos vêm do CRM só quando o imóvel é aberto
+  async function carregarDetalhe(im){
+    if (!apiDisponivel || im.detalhado) return;
+    try {
+      const r = await fetch('/api/imovel?codigo=' + im.codigo);
+      if (!r.ok) return;
+      const d = await r.json();
+      im.detalhado = true;
+      if (d.descricao) im.descricao = d.descricao;
+      if (Array.isArray(d.fotos) && d.fotos.length > im.fotos.length) im.fotos = d.fotos;
+      if (atual === im && modal.classList.contains('aberto')) { preencherDescricao(); preencherGaleria(); mostrarFoto(idx); }
+    } catch (e) {}
+  }
+
+  // Envio de leads para o CRM (Imoview)
+  async function enviarLead(dados){
+    try {
+      const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados), keepalive: true });
+      return r.ok;
+    } catch (e) { return false; }
+  }
+  $('#mChamar').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, st = f.querySelector('.chamar-status'), bt = f.querySelector('button');
+    const d = Object.fromEntries(new FormData(f));
+    if (d.nome.trim().length < 2 || d.telefone.replace(/\D/g, '').length < 10) {
+      st.className = 'chamar-status erro'; st.textContent = 'Informe seu nome e um telefone com DDD.'; return;
+    }
+    bt.disabled = true; st.className = 'chamar-status'; st.textContent = 'Enviando…';
+    const ok = await enviarLead({ origem: 'interesse', nome: d.nome, telefone: d.telefone, site: d.site, t: Date.now() - (+f.dataset.t0 || 0),
+      codigoimovel: atual.codigo, finalidade: atual.finalidade, mensagem: `Imóvel Cód. ${atual.codigo} — ${atual.nome} (${atual.bairro}), ${fmtPreco(atual)}.` });
+    bt.disabled = false;
+    if (ok) { st.className = 'chamar-status ok'; st.textContent = 'Recebemos! A Jéssicca vai te ligar em breve.'; f.reset(); }
+    else { st.className = 'chamar-status erro'; st.textContent = 'Não conseguimos enviar agora. Fale pelo WhatsApp, por favor.'; }
+  });
+
   const tituloOriginal = document.title;
   function fechar(){
     modal.classList.remove('aberto'); document.body.style.overflow = ''; if (ultimoFoco) ultimoFoco.focus();
@@ -894,13 +963,37 @@ footer a:hover{color:#fff}
     const d = Object.fromEntries(new FormData(e.target));
     const msg = `Olá, Jéssicca! Quero anunciar meu imóvel.\n\nNome: ${d.nome}\nTelefone: ${d.tel}\nFinalidade: ${d.finalidade}\nTipo: ${d.tipo}\nBairro/cidade: ${d.bairro || '-'}\nDetalhes: ${d.msg || '-'}`;
     window.open(linkWpp(msg), '_blank', 'noopener');
+    if (apiDisponivel) enviarLead({ origem: 'anuncie', nome: d.nome, telefone: d.tel, site: d.site, t: Date.now() - t0Anuncie,
+      finalidade: d.finalidade === 'Alugar' ? 'Aluguel' : 'Venda',
+      mensagem: `Finalidade: ${d.finalidade}. Tipo: ${d.tipo}. Bairro/cidade: ${d.bairro || '-'}. Detalhes: ${d.msg || '-'}` });
   });
+  const t0Anuncie = Date.now();
 
   render();
 
   // Link direto para um imóvel: ?imovel=146
   const codUrl = +new URLSearchParams(location.search).get('imovel');
   if (codUrl && IM.some(i => i.codigo === codUrl)) abrir(codUrl);
+
+  // Imóveis ao vivo do CRM: a lista embutida (imoveis.js) aparece na hora e é trocada pelos dados do Imoview.
+  // Sem a função (ex.: prévia no GitHub Pages) ou com o CRM fora do ar, a lista embutida continua.
+  (async () => {
+    if (location.protocol === 'file:') return;
+    try {
+      const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 8000);
+      const r = await fetch('/api/imoveis', { signal: ctrl.signal }); clearTimeout(t);
+      if (!r.ok) return;
+      const d = await r.json();
+      if (!Array.isArray(d.imoveis) || !d.imoveis.length) return;
+      apiDisponivel = true;
+      const aberto = modal.classList.contains('aberto') ? atual : null;
+      IM = preparar(d.imoveis);
+      montarIndices(); render();
+      document.querySelectorAll('.bairro').forEach(b => { b.setAttribute('data-reveal', ''); b.classList.add('visivel'); });
+      if (aberto) { const novo = IM.find(i => i.codigo === aberto.codigo); if (novo) { atual = novo; $('#mChamar').hidden = false; carregarDetalhe(novo); } else fechar(); } // saiu do CRM (vendido)
+      else if (codUrl && IM.some(i => i.codigo === codUrl)) abrir(codUrl);
+    } catch (e) {}
+  })();
 
   // Marca e observa os blocos que surgem ao rolar
   const grupos = ['.sec-head', '.bairro', '.pilar', '.servico', '.contato-item', '.sobre-visual', '.sobre-texto', '.anuncie-grid > *', '.rod-grid > *'];

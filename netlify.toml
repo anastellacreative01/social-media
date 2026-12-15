@@ -1,0 +1,42 @@
+# Netlify: site da Jéssicca Araújo Imóveis
+# Variáveis de ambiente (Site configuration > Environment variables):
+#   IMOVIEW_CHAVE  (obrigatória, secreta) chave de API do convênio no Imoview
+#   IMOVIEW_MIDIA  (opcional) nome da mídia/origem dos leads no Imoview. Padrão: "Site"
+#   SITE_URL       (opcional) força o domínio usado em links canônicos e prévias
+[build]
+  base = "sites/jessica-araujo-imoveis"
+  publish = "."
+  command = "node scripts/ajustar-dominio.mjs"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+# arquivos internos que não precisam ser servidos
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/scripts/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/testes/*"
+  to = "/404.html"
+  status = 404
+  force = true

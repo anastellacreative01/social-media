@@ -1,0 +1,239 @@
+{
+ "quantidade": 3,
+ "lista": [
+  {
+   "codigo": 190,
+   "codigocondominio": 0,
+   "nomecondominio": "",
+   "nomeempreendimento": "",
+   "titulo": "Studio | Intermares | 26,75m²",
+   "codigoauxiliar": "",
+   "finalidade": "Venda",
+   "codigotipo": 2,
+   "tipo": "Apartamento",
+   "codigotipo2": null,
+   "tipo2": "",
+   "valor": "R$ 350.000,00",
+   "valorminimo": "R$ 350.000,00",
+   "valormaximo": "R$ 350.000,00",
+   "valoranterior": "R$ 0,00",
+   "valorcondominio": "R$ 0,00",
+   "codigobairro": 4,
+   "bairro": "Intermares",
+   "codigobairro2": null,
+   "bairro2": "",
+   "codigocidade": 2,
+   "cidade": "Cabedelo",
+   "estado": "PB",
+   "regiao": "",
+   "codigocidade2": null,
+   "cidade2": "",
+   "estado2": "",
+   "cep": "58102-171",
+   "endereco": "Rua Golfo da China",
+   "numero": "***",
+   "complemento": "*****",
+   "aceitapermuta": false,
+   "exclusivo": false,
+   "numeroquartos": "1",
+   "numerosalas": "0",
+   "numerobanhos": "1",
+   "numerovagas": "1",
+   "tipovagas": "VAGA DE GARAGEM ROTATIVA",
+   "numerosuites": "0",
+   "areaprincipal": "26,75",
+   "areainterna": "26,75",
+   "areaexterna": "0,00",
+   "arealote": "0,00",
+   "tipomedida": "m²",
+   "urlfotoprincipalp": "https://cdn.imoview.com.br/trafegandocomellas/Imoveis/190/nyh01j-whatsapp-image-2026-08-28-at-113934-1787932201.jpeg?1787935477",
+   "descricaoFotoPrincipal": "Apartamento à venda no Intermares: ",
+   "urlpublica": "",
+   "datahoracadastro": "28/08/2026 12:46:30",
+   "fotos": [
+    {
+     "descricao": "Apartamento à venda no Intermares: ",
+     "urlp": "https://cdn.imoview.com.br/trafegandocomellas/Imoveis/190/nyh01j-whatsapp-image-2026-08-28-at-113934-1787932201.jpeg?1787935477"
+    },
+    {
+     "descricao": "Apartamento à venda no Intermares: ",
+     "urlp": "https://cdn.imoview.com.br/trafegandocomellas/Imoveis/190/g5n4i-whatsapp-image-2026-08-28-at-113932-1787932201.jpeg?1787935477"
+    },
+    {
+     "descricao": "Apartamento à venda no Intermares: ",
+     "urlp": "https://cdn.imoview.com.br/trafegandocomellas/Imoveis/190/0jqxc-whatsapp-image-2026-08-28-at-113933-1787932201.jpeg?1787935477"
+    },
+    {
+     "descricao": "Apartamento à venda no Intermares: ",
+     "urlp": "https://cdn.imoview.com.br/trafegandocomellas/Imoveis/190/8qps1f-whatsapp-image-2026-08-28-at-113935-4-1787932201.jpeg?1787935477"
+    },
+    {
+     "descricao": "Apartamento à venda no Intermares: ",
+     "urlp": "https://cdn.imoview.com.br/trafegandocomellas/Imoveis/190/tzv0a-whatsapp-image-2026-08-28-at-113935-1-1787932201.jpeg?1787935477"
+    },
+    {
+     "descricao": "Apartamento à venda no Intermares: ",
+     "urlp": "https://cdn.imoview.com.br/trafegandocomellas/Imoveis/190/nzj0f-whatsapp-image-2026-08-28-at-113936-3-1787932201.jpeg?1787935477"
+    }
+   ],
+   "tempoCadastro": 108,
+   "url_amigavel": "studio-intermares-2675m"
+  },
+  {
+   "codigo": 215,
+   "codigocondominio": 0,
+   "nomecondominio": "",
+   "nomeempreendimento": "",
+   "titulo": "Apartamento 02 Quartos | Manaíra | 60m² | Porteira Fechada",
+   "codigoauxiliar": "",
+   "finalidade": "Venda",
+   "codigotipo": 2,
+   "tipo": "Apartamento",
+   "codigotipo2": null,
+   "tipo2": "",
+   "valor": "R$ 535.000,00",
+   "valorminimo": "R$ 535.000,00",
+   "valormaximo": "R$ 535.000,00",
+   "valoranterior": "R$ 570.000,00",
+   "valorcondominio": "R$ 550,00",
+   "codigobairro": 1,
+   "bairro": "Manaíra",
+   "codigobairro2": null,
+   "bairro2": "",
+   "codigocidade": 1,
+   "cidade": "João Pessoa",
+   "estado": "PB",
+   "regiao": "",
+   "codigocidade2": null,
+   "cidade2": "",
+   "estado2": "",
+   "cep": "58038-511",
+   "endereco": "Rua Juvenal Mário da Silva",
+   "numero": "***",
+   "complemento": "*****",
+   "aceitapermuta": false,
+   "exclusivo": false,
+   "numeroquartos": "2",
+   "numerosalas": "1",
+   "numerobanhos": "1",
+   "numerovagas": "1",
+   "tipovagas": "PRIVATIVA COBERTA DE 12,50m²",
+   "numerosuites": "1",
+   "areaprincipal": "60,00",
+   "areainterna": "60,00",
+   "areaexterna": "0,00",
+   "arealote": "0,00",
+   "tipomedida": "m²",
+   "urlfotoprincipalp": "https://cdn.imoview.com.br/trafegandocomellas/Imoveis/215/2dmf5-captacao-jessica-manaira-19-1791909861.jpeg?1791909862",
+   "descricaoFotoPrincipal": "Apartamento à venda no Manaíra: ",
+   "urlpublica": "",
+   "datahoracadastro": "13/10/2026 13:42:20",
+   "fotos": [
+    {
+     "descricao": "Apartamento à venda no Manaíra: ",
+     "urlp": "https://cdn.imoview.com.br/trafegandocomellas/Imoveis/215/2dmf5-captacao-jessica-manaira-19-1791909861.jpeg?1791909862"
+    },
+    {
+     "descricao": "Apartamento à venda no Manaíra: ",
+     "urlp": "https://cdn.imoview.com.br/trafegandocomellas/Imoveis/215/vxh7v-captacao-jessica-manaira-15-1791909861.jpeg?1791909862"
+    },
+    {
+     "descricao": "Apartamento à venda no Manaíra: ",
+     "urlp": "https://cdn.imoview.com.br/trafegandocomellas/Imoveis/215/2y5ej-captacao-jessica-manaira-17-1791909861.jpeg?1791909862"
+    },
+    {
+     "descricao": "Apartamento à venda no Manaíra: ",
+     "urlp": "https://cdn.imoview.com.br/trafegandocomellas/Imoveis/215/0zmdh-captacao-jessica-manaira-16-1791909861.jpeg?1791909862"
+    },
+    {
+     "descricao": "Apartamento à venda no Manaíra: ",
+     "urlp": "https://cdn.imoview.com.br/trafegandocomellas/Imoveis/215/dptu5-captacao-jessica-manaira-14-1791909861.jpeg?1791909862"
+    },
+    {
+     "descricao": "Apartamento à venda no Manaíra: ",
+     "urlp": "https://cdn.imoview.com.br/trafegandocomellas/Imoveis/215/wd2qp-captacao-jessica-manaira-18-1791909861.jpeg?1791909862"
+    }
+   ],
+   "tempoCadastro": 62,
+   "url_amigavel": "apartamento-02-quartos-manaira-60m-porteira-fechada"
+  },
+  {
+   "codigo": 146,
+   "codigocondominio": 0,
+   "nomecondominio": "",
+   "nomeempreendimento": "",
+   "titulo": "Cobertura à venda no Bessa (João Pessoa) | 141,30m² | 3 quartos (1 suíte) | Vista Mar",
+   "codigoauxiliar": "",
+   "finalidade": "Venda",
+   "codigotipo": 18,
+   "tipo": "Cobertura",
+   "codigotipo2": null,
+   "tipo2": "",
+   "valor": "R$ 970.000,00",
+   "valorminimo": "R$ 970.000,00",
+   "valormaximo": "R$ 970.000,00",
+   "valoranterior": "R$ 0,00",
+   "valorcondominio": "R$ 590,00",
+   "codigobairro": 3,
+   "bairro": "Bessa",
+   "codigobairro2": null,
+   "bairro2": "",
+   "codigocidade": 1,
+   "cidade": "João Pessoa",
+   "estado": "PB",
+   "regiao": "",
+   "codigocidade2": null,
+   "cidade2": "",
+   "estado2": "",
+   "cep": "58035-100",
+   "endereco": "Rua Juiz José Alfredo Nóbrega de Freitas",
+   "numero": "***",
+   "complemento": "********",
+   "aceitapermuta": false,
+   "exclusivo": false,
+   "numeroquartos": "3",
+   "numerosalas": "1",
+   "numerobanhos": "2",
+   "numerovagas": "2",
+   "tipovagas": "Fixa",
+   "numerosuites": "1",
+   "areaprincipal": "141,30",
+   "areainterna": "141,30",
+   "areaexterna": "0,00",
+   "arealote": "0,00",
+   "tipomedida": "m²",
+   "urlfotoprincipalp": "https://cdn.imoview.com.br/trafegandocomellas/Imoveis/146/6j5ryh-whatsapp-image-2026-08-01-at-170008-1-1785614662.jpeg?1785614663",
+   "descricaoFotoPrincipal": "Cobertura à venda no Bessa: ",
+   "urlpublica": "",
+   "datahoracadastro": "01/08/2026 16:56:56",
+   "fotos": [
+    {
+     "descricao": "Cobertura à venda no Bessa: ",
+     "urlp": "https://cdn.imoview.com.br/trafegandocomellas/Imoveis/146/6j5ryh-whatsapp-image-2026-08-01-at-170008-1-1785614662.jpeg?1785614663"
+    },
+    {
+     "descricao": "Cobertura à venda no Bessa: ",
+     "urlp": "https://cdn.imoview.com.br/trafegandocomellas/Imoveis/146/45kf6-whatsapp-image-2026-08-01-at-170008-1785614662.jpeg?1785614663"
+    },
+    {
+     "descricao": "Cobertura à venda no Bessa: ",
+     "urlp": "https://cdn.imoview.com.br/trafegandocomellas/Imoveis/146/mjmie-whatsapp-image-2026-08-01-at-170008-26-1785614662.jpeg?1785614663"
+    },
+    {
+     "descricao": "Cobertura à venda no Bessa: ",
+     "urlp": "https://cdn.imoview.com.br/trafegandocomellas/Imoveis/146/fcveji-whatsapp-image-2026-08-01-at-170008-24-1785614662.jpeg?1785614663"
+    },
+    {
+     "descricao": "Cobertura à venda no Bessa: ",
+     "urlp": "https://cdn.imoview.com.br/trafegandocomellas/Imoveis/146/nzjqa-whatsapp-image-2026-08-01-at-170008-23-1785614662.jpeg?1785614663"
+    },
+    {
+     "descricao": "Cobertura à venda no Bessa: ",
+     "urlp": "https://cdn.imoview.com.br/trafegandocomellas/Imoveis/146/zhtsz-whatsapp-image-2026-08-01-at-170008-22-1785614662.jpeg?1785614663"
+    }
+   ],
+   "tempoCadastro": 135,
+   "url_amigavel": "cobertura-a-venda-no-bessa-joao-pessoa-14130m-3-quartos-1-suite-vista-mar"
+  }
+ ]
+}
